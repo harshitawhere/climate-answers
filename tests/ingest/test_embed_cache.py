@@ -49,3 +49,35 @@ def test_partial_progress_survives_quota_error(tmp_path):
     again = CountingLLM()
     cache.get_or_embed(again, texts, "document", "m1")
     assert again.calls == [texts[100:]]
+
+
+def test_busy_waits_a_minute_and_retries(tmp_path):
+    from app.llm import LLMBusy
+
+    class BusyOnce(CountingLLM):
+        busy = True
+
+        def embed(self, texts, task):
+            if self.busy:
+                self.busy = False
+                raise LLMBusy("per-minute quota")
+            return super().embed(texts, task)
+
+    waits = []
+    out = EmbedCache(tmp_path / "e.sqlite", sleep=waits.append).get_or_embed(BusyOnce(), ["aa"], "document", "m1")
+    assert waits == [65] and len(out) == 1
+
+
+def test_busy_gives_up_after_retries(tmp_path):
+    import pytest
+
+    from app.llm import LLMBusy
+
+    class AlwaysBusy(CountingLLM):
+        def embed(self, texts, task):
+            raise LLMBusy("daily quota")
+
+    waits = []
+    with pytest.raises(LLMBusy):
+        EmbedCache(tmp_path / "e.sqlite", sleep=waits.append).get_or_embed(AlwaysBusy(), ["aa"], "document", "m1")
+    assert len(waits) == 3
