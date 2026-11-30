@@ -208,3 +208,5 @@ sources:
   url: https://wedocs.unep.org/items/87c02cac-8da8-4c28-ba61-c846ee68ea70/full
   manual: true
   licence: © UNEP. Reproduced for non-profit educational use with acknowledgement.
+  sha256: 4b0db7c3068266c0e43b080c7b6dffb97520735756ea7aab8f26df40e9e2fe5b
+  fetched_at: '2026-11-30'

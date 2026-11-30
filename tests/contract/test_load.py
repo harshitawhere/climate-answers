@@ -34,3 +34,16 @@ def test_tsv_generated(conn):
 def test_vector_dimension_enforced(conn):
     with pytest.raises(Exception):
         load(conn, [SRC], [chunk(0, "x")], [[1.0] * 767])
+
+
+def test_column_rejects_wrong_dimension(conn):
+    from pgvector import Vector
+
+    load(conn, [SRC], [], [])
+    with pytest.raises(Exception, match="768"):
+        with conn.cursor() as cur:
+            cur.execute(
+                "insert into chunks (id, source_id, kind, title, url, text, embedding) values ('x', 's1', 'article', 'T', 'u', 't', %s)",
+                (Vector([1.0] * 767),),
+            )
+    conn.rollback()
