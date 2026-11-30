@@ -1,0 +1,54 @@
+from ingest.owid_charts import chart_sections, humanize
+from ingest.types import ChartSpec, SourceEntry
+
+ENTRY = SourceEntry(
+    id="chart-annual-co2", kind="chart", title="Annual CO₂ emissions",
+    url="https://ourworldindata.org/grapher/annual-co2-emissions-per-country", licence="CC BY 4.0",
+    chart=ChartSpec(slug="annual-co2-emissions-per-country", entities=["India", "World"], min_year=2000),
+)
+CSV = """Entity,Code,Year,Annual CO₂ emissions
+India,IND,1999,1000000000
+India,IND,2000,1030000000
+India,IND,2023,3100000000
+World,OWID_WRL,2023,37800000000
+China,CHN,2023,11900000000
+"""
+META = {
+    "chart": {"title": "Annual CO₂ emissions", "citation": "Global Carbon Budget (2026)",
+              "originalChartUrl": "https://ourworldindata.org/grapher/annual-co2-emissions-per-country"},
+    "columns": {"Annual CO₂ emissions": {"unit": "tonnes", "shortUnit": "t"}},
+}
+
+
+def test_humanize_tonnes():
+    assert humanize(3_100_000_000, "tonnes") == "3.1 billion tonnes"
+    assert humanize(14_656, "tonnes") == "14.7 thousand tonnes"
+
+
+def test_humanize_percent():
+    assert humanize(21.456, "%") == "21.5%"
+
+
+def test_humanize_other_units():
+    assert humanize(1.2345, "degrees Celsius") == "1.23 °C"
+    assert humanize(1.987, "tonnes per person") == "1.99 tonnes per person"
+
+
+def test_chart_sections_filters_entities_and_years():
+    secs = chart_sections(ENTRY, CSV, META)
+    assert [s.heading for s in secs] == ["Annual CO₂ emissions · India", "Annual CO₂ emissions · World"]
+    assert "1999" not in secs[0].text
+    assert "China" not in " ".join(s.text for s in secs)
+
+
+def test_chart_line_format():
+    secs = chart_sections(ENTRY, CSV, META)
+    assert secs[0].text.splitlines()[-1] == (
+        "India · Annual CO₂ emissions · 2023 · 3.1 billion tonnes · source: Global Carbon Budget (2026) via Our World in Data"
+    )
+
+
+def test_chart_section_metadata():
+    s = chart_sections(ENTRY, CSV, META)[0]
+    assert s.kind == "chart" and s.year == 2023 and s.page is None
+    assert s.url == "https://ourworldindata.org/grapher/annual-co2-emissions-per-country?country=IND"

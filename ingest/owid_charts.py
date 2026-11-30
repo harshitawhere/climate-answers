@@ -1,0 +1,54 @@
+"""Turn Our World in Data chart CSVs into one text Section per entity."""
+
+import csv
+import io
+from collections import defaultdict
+
+from ingest.types import Section, SourceEntry
+
+SCALES = ((1e12, "trillion"), (1e9, "billion"), (1e6, "million"), (1e3, "thousand"))
+UNIT_SYMBOLS = {"degrees Celsius": "°C"}
+
+
+def humanize(value: float, unit: str) -> str:
+    if unit == "%":
+        return f"{value:.1f}%"
+    if unit == "tonnes":
+        for size, word in SCALES:
+            if abs(value) >= size:
+                return f"{value / size:.1f} {word} tonnes"
+        return f"{value:.0f} tonnes"
+    symbol = UNIT_SYMBOLS.get(unit, unit)
+    return f"{value:.2f} {symbol}".strip()
+
+
+def chart_sections(entry: SourceEntry, csv_text: str, metadata: dict) -> list[Section]:
+    spec = entry.chart
+    rows = list(csv.reader(io.StringIO(csv_text)))
+    header, data = rows[0], rows[1:]
+    value_column = header[3]
+    columns = metadata.get("columns", {})
+    unit = (columns.get(value_column) or next(iter(columns.values()), {})).get("unit", "")
+    citation = metadata.get("chart", {}).get("citation", "Our World in Data")
+    base_url = metadata.get("chart", {}).get("originalChartUrl", entry.url)
+
+    by_entity: dict[str, list[tuple[int, float, str]]] = defaultdict(list)
+    for row in data:
+        entity, code, year, value = row[0], row[1], row[2], row[3]
+        if entity in spec.entities and value and int(year) >= spec.min_year:
+            by_entity[entity].append((int(year), float(value), code))
+
+    sections = []
+    for entity in spec.entities:
+        points = sorted(by_entity.get(entity, []))
+        if not points:
+            continue
+        lines = [
+            f"{entity} · {entry.title} · {year} · {humanize(value, unit)} · source: {citation} via Our World in Data"
+            for year, value, _ in points
+        ]
+        code = points[0][2]
+        url = f"{base_url}?country={code}" if code else base_url
+        sections.append(Section(entry.id, entry.title, url, f"{entry.title} · {entity}", None, None,
+                                points[-1][0], "\n".join(lines), "chart"))
+    return sections
