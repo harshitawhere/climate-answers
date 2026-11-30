@@ -76,3 +76,33 @@ def test_checksum_covers_main_file(tmp_path):
     paths = fetch_all(m, tmp_path / "raw", get=FakeGet(), record=True, delay_s=0)
     data = {s["id"]: s for s in yaml.safe_load(m.read_text())["sources"]}
     assert data["owid-a"]["sha256"] == hashlib.sha256(paths["owid-a"].read_bytes()).hexdigest()
+
+
+MANUAL = """
+sources:
+  - id: unep
+    kind: pdf
+    title: U
+    url: https://example.org/u.pdf
+    licence: UNEP
+    manual: true
+"""
+
+
+def test_manual_source_is_never_downloaded(tmp_path):
+    from ingest.fetch import ManualDownloadNeeded
+
+    m = write(tmp_path, MANUAL)
+    get = FakeGet()
+    with pytest.raises(ManualDownloadNeeded) as exc:
+        fetch_all(m, tmp_path / "raw", get=get, record=True, delay_s=0)
+    assert get.calls == []
+    assert "unep.pdf" in str(exc.value) and "https://example.org/u.pdf" in str(exc.value)
+
+
+def test_manual_source_present_gets_recorded(tmp_path):
+    m = write(tmp_path, MANUAL)
+    (tmp_path / "raw").mkdir()
+    (tmp_path / "raw" / "unep.pdf").write_bytes(b"%PDF")
+    fetch_all(m, tmp_path / "raw", get=FakeGet(), record=True, delay_s=0)
+    assert yaml.safe_load(m.read_text())["sources"][0]["sha256"]

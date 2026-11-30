@@ -23,6 +23,11 @@ USER_AGENT = "climate-answers/0.1 (portfolio demo)"
 EXT = {"article": "html", "pdf": "pdf", "chart": "csv"}
 
 
+class ManualDownloadNeeded(Exception):
+    def __init__(self, path: Path, url: str):
+        super().__init__(f"This site blocks automated downloads. Download {url} in your browser and save it as {path}")
+
+
 class ChecksumMismatch(Exception):
     def __init__(self, source_id: str):
         super().__init__(f"Checksum mismatch for source '{source_id}': the document changed since it was recorded")
@@ -38,6 +43,7 @@ def load_manifest(path: Path = MANIFEST) -> list[SourceEntry]:
             SourceEntry(
                 id=s["id"], kind=s["kind"], title=s["title"], url=s["url"], licence=s["licence"],
                 sha256=s.get("sha256"), fetched_at=s.get("fetched_at"), chart=chart,
+                manual=bool(s.get("manual")),
             )
         )
     return entries
@@ -79,11 +85,16 @@ def fetch_all(
     data = yaml.safe_load(Path(manifest_path).read_text())
     by_id = {s["id"]: s for s in data["sources"]}
     out: dict[str, Path] = {}
+    missing_manual: list[ManualDownloadNeeded] = []
     for entry in load_manifest(manifest_path):
         pairs = raw_paths(entry, raw_dir)
         files = [p for _, p in pairs]
         have_all = all(p.exists() for p in files)
-        if not (have_all and entry.sha256 and checksum(files) == entry.sha256):
+        if entry.manual:
+            if not have_all:
+                missing_manual.append(ManualDownloadNeeded(files[0], entry.url))
+                continue
+        elif not (have_all and entry.sha256 and checksum(files) == entry.sha256):
             for url, path in pairs:
                 path.write_bytes(get(url))
                 if delay_s:
@@ -97,6 +108,8 @@ def fetch_all(
         out[entry.id] = files[0]
     if record:
         Path(manifest_path).write_text(yaml.safe_dump(data, sort_keys=False, allow_unicode=True))
+    if missing_manual:
+        raise missing_manual[0]
     return out
 
 

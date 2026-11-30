@@ -23,6 +23,7 @@ class SourceEntry:
     sha256: str | None = None
     fetched_at: str | None = None
     chart: ChartSpec | None = None
+    manual: bool = False
 
 
 @dataclass

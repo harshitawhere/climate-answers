@@ -4,61 +4,85 @@ sources:
   title: CO₂ emissions
   url: https://ourworldindata.org/co2-emissions
   licence: CC BY 4.0, Our World in Data
+  sha256: 332c8dee59ee3bd9cb6b27f922a70c666ed2cbf1d18484a30e81f9691c0617c9
+  fetched_at: '2026-11-30'
 - id: owid-ghg-emissions
   kind: article
   title: Greenhouse gas emissions
   url: https://ourworldindata.org/greenhouse-gas-emissions
   licence: CC BY 4.0, Our World in Data
+  sha256: 69bfc209bc96ade9a5e8fd8bfcf197404a3e2174235c205dca3a00f9ccbb88e8
+  fetched_at: '2026-11-30'
 - id: owid-emissions-by-sector
   kind: article
   title: Emissions by sector
   url: https://ourworldindata.org/emissions-by-sector
   licence: CC BY 4.0, Our World in Data
+  sha256: f4ac24acf4e7a8c5ff00657818b2af6656c9d8bbb68ddbf6be2c3893e71753ee
+  fetched_at: '2026-11-30'
 - id: owid-contributed-most
   kind: article
   title: Who has contributed most to global CO₂ emissions?
   url: https://ourworldindata.org/contributed-most-global-co2
   licence: CC BY 4.0, Our World in Data
+  sha256: 50ca6b99960b6cee51e3f88ba37386ec621d374668fe5a4ae60c06d0253a259b
+  fetched_at: '2026-11-30'
 - id: owid-energy-mix
   kind: article
   title: Energy mix
   url: https://ourworldindata.org/energy-mix
   licence: CC BY 4.0, Our World in Data
+  sha256: d324dae76ff4985b5c3018c7d8f0993d9092389d353c4a14475b3fcfe190a448
+  fetched_at: '2026-11-30'
 - id: owid-renewable-energy
   kind: article
   title: Renewable energy
   url: https://ourworldindata.org/renewable-energy
   licence: CC BY 4.0, Our World in Data
+  sha256: e7e7773c6ff8e2370ef662e779c9500511a3cc95ac4c6b048ea8cdf4effbd48c
+  fetched_at: '2026-11-30'
 - id: owid-fossil-fuels
   kind: article
   title: Fossil fuels
   url: https://ourworldindata.org/fossil-fuels
   licence: CC BY 4.0, Our World in Data
+  sha256: 1290b8d48361384baff892070960db55fb305cfdff5b3c25f1239100d570b727
+  fetched_at: '2026-11-30'
 - id: owid-electricity-mix
   kind: article
   title: Electricity mix
   url: https://ourworldindata.org/electricity-mix
   licence: CC BY 4.0, Our World in Data
+  sha256: 316b9f8e037242e6db5c27404f8b3d5a6908703f51aa240972403259c64890e2
+  fetched_at: '2026-11-30'
 - id: owid-climate-change
   kind: article
   title: Climate change
   url: https://ourworldindata.org/climate-change
   licence: CC BY 4.0, Our World in Data
+  sha256: 81051445f84beffd94905fdaebb02edf95a3a6030e1aba7d143a664dadef30b6
+  fetched_at: '2026-11-30'
 - id: owid-cheap-renewables
   kind: article
   title: Why did renewables become so cheap so fast?
   url: https://ourworldindata.org/cheap-renewables-growth
   licence: CC BY 4.0, Our World in Data
+  sha256: a73754bb577af094bf752828b9e7068e7bcf97cf5c0a4438bc591a5782b6d016
+  fetched_at: '2026-11-30'
 - id: owid-safest-energy
   kind: article
   title: What are the safest and cleanest sources of energy?
   url: https://ourworldindata.org/safest-sources-of-energy
   licence: CC BY 4.0, Our World in Data
+  sha256: 3ff4437873d409fde7f671d145ac31fe54aa06edb61ecb91be98e9bd278ee4bb
+  fetched_at: '2026-11-30'
 - id: owid-co2-per-capita-article
   kind: article
   title: Per capita CO₂ emissions
   url: https://ourworldindata.org/per-capita-co2
   licence: CC BY 4.0, Our World in Data
+  sha256: d546278ee611ff3456e08d46f0a1db22106f99a8cd418f163692ac3a74535cea
+  fetched_at: '2026-11-30'
 - id: chart-annual-co2
   kind: chart
   title: Annual CO₂ emissions
@@ -67,33 +91,120 @@ sources:
   chart:
     slug: annual-co2-emissions-per-country
     min_year: 1990
-    entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]
+    entities:
+    - World
+    - India
+    - China
+    - United States
+    - European Union (27)
+    - Russia
+    - Japan
+    - Indonesia
+    - Brazil
+    - Germany
+    - Saudi Arabia
+    - Iran
+    - High-income countries
+    - Low-income countries
+    - Africa
+  sha256: a5e96176cb849fc1a44c2a1c56f5ff6cc5eccecee0fbe34d5effce75aad1a85a
+  fetched_at: '2026-11-30'
 - id: chart-co2-per-capita
   kind: chart
   title: CO₂ emissions per capita
   url: https://ourworldindata.org/grapher/co-emissions-per-capita
   licence: CC BY 4.0, Our World in Data
-  chart: {slug: co-emissions-per-capita, min_year: 1990, entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]}
+  chart:
+    slug: co-emissions-per-capita
+    min_year: 1990
+    entities:
+    - World
+    - India
+    - China
+    - United States
+    - European Union (27)
+    - Russia
+    - Japan
+    - Indonesia
+    - Brazil
+    - Germany
+    - Saudi Arabia
+    - Iran
+    - High-income countries
+    - Low-income countries
+    - Africa
+  sha256: d93dae43b51b510196ce4a41c58d879bed89dbfd31f61396b366f43fceac7a18
+  fetched_at: '2026-11-30'
 - id: chart-renewables-electricity
   kind: chart
   title: Share of electricity from renewables
   url: https://ourworldindata.org/grapher/share-electricity-renewables
   licence: CC BY 4.0, Our World in Data
-  chart: {slug: share-electricity-renewables, min_year: 1990, entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]}
+  chart:
+    slug: share-electricity-renewables
+    min_year: 1990
+    entities:
+    - World
+    - India
+    - China
+    - United States
+    - European Union (27)
+    - Russia
+    - Japan
+    - Indonesia
+    - Brazil
+    - Germany
+    - Saudi Arabia
+    - Iran
+    - High-income countries
+    - Low-income countries
+    - Africa
+  sha256: b111d59fbaf272174ac992f41a3bacddd34366e5586872177299c46997be4d28
+  fetched_at: '2026-11-30'
 - id: chart-fossil-share-energy
   kind: chart
   title: Share of primary energy from fossil fuels
   url: https://ourworldindata.org/grapher/fossil-fuels-share-energy
   licence: CC BY 4.0, Our World in Data
-  chart: {slug: fossil-fuels-share-energy, min_year: 1990, entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]}
+  chart:
+    slug: fossil-fuels-share-energy
+    min_year: 1990
+    entities:
+    - World
+    - India
+    - China
+    - United States
+    - European Union (27)
+    - Russia
+    - Japan
+    - Indonesia
+    - Brazil
+    - Germany
+    - Saudi Arabia
+    - Iran
+    - High-income countries
+    - Low-income countries
+    - Africa
+  sha256: 8bd1debe874f8ea26f24a411644f855a9fe073e1d579bdcfc8d8ef8c40f5f284
+  fetched_at: '2026-11-30'
 - id: chart-temperature-anomaly
   kind: chart
   title: Global temperature anomaly
   url: https://ourworldindata.org/grapher/temperature-anomaly
   licence: CC BY 4.0, Our World in Data
-  chart: {slug: temperature-anomaly, min_year: 1990, entities: [World, Global, Northern Hemisphere, Southern Hemisphere]}
+  chart:
+    slug: temperature-anomaly
+    min_year: 1990
+    entities:
+    - World
+    - Global
+    - Northern Hemisphere
+    - Southern Hemisphere
+  sha256: 6fb56903a2bb100845ccb7ed5b1305e299077b0901539a99eca3cc6747d04e1e
+  fetched_at: '2026-11-30'
 - id: unep-egr-2026
   kind: pdf
   title: 'Emissions Gap Report 2026: The point of return'
-  url: https://wedocs.unep.org/server/api/core/bitstreams/8819b586-8d60-4aaf-bd0e-4a48d04759f2/content
+  url: https://wedocs.unep.org/items/87c02cac-8da8-4c28-ba61-c846ee68ea70/full
+  manual: true
   licence: © UNEP. Reproduced for non-profit educational use with acknowledgement.
