@@ -32,7 +32,7 @@ def _normalise(v: list[float]) -> list[float]:
 
 
 def _translate(e: errors.APIError) -> Exception:
-    if getattr(e, "code", None) == 429:
+    if getattr(e, "code", None) in (429, 503):  # quota or "high demand": try again later
         return LLMBusy(str(e))
     return LLMError(str(e))
 

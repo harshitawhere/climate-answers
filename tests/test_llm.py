@@ -73,3 +73,8 @@ def test_generate_json_parses_and_sets_config():
 def test_generate_json_bad_json_raises_llm_error():
     with pytest.raises(LLMError):
         llm(FakeModels(text="not json")).generate_json("m", "s", "u", {})
+
+
+def test_503_overloaded_raises_llm_busy():
+    with pytest.raises(LLMBusy):
+        llm(FakeModels(fail=errors.ServerError(503, {"error": {"message": "high demand"}}))).embed(["a"], "query")
