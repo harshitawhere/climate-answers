@@ -1,0 +1,99 @@
+sources:
+- id: owid-co2-emissions
+  kind: article
+  title: CO₂ emissions
+  url: https://ourworldindata.org/co2-emissions
+  licence: CC BY 4.0, Our World in Data
+- id: owid-ghg-emissions
+  kind: article
+  title: Greenhouse gas emissions
+  url: https://ourworldindata.org/greenhouse-gas-emissions
+  licence: CC BY 4.0, Our World in Data
+- id: owid-emissions-by-sector
+  kind: article
+  title: Emissions by sector
+  url: https://ourworldindata.org/emissions-by-sector
+  licence: CC BY 4.0, Our World in Data
+- id: owid-contributed-most
+  kind: article
+  title: Who has contributed most to global CO₂ emissions?
+  url: https://ourworldindata.org/contributed-most-global-co2
+  licence: CC BY 4.0, Our World in Data
+- id: owid-energy-mix
+  kind: article
+  title: Energy mix
+  url: https://ourworldindata.org/energy-mix
+  licence: CC BY 4.0, Our World in Data
+- id: owid-renewable-energy
+  kind: article
+  title: Renewable energy
+  url: https://ourworldindata.org/renewable-energy
+  licence: CC BY 4.0, Our World in Data
+- id: owid-fossil-fuels
+  kind: article
+  title: Fossil fuels
+  url: https://ourworldindata.org/fossil-fuels
+  licence: CC BY 4.0, Our World in Data
+- id: owid-electricity-mix
+  kind: article
+  title: Electricity mix
+  url: https://ourworldindata.org/electricity-mix
+  licence: CC BY 4.0, Our World in Data
+- id: owid-climate-change
+  kind: article
+  title: Climate change
+  url: https://ourworldindata.org/climate-change
+  licence: CC BY 4.0, Our World in Data
+- id: owid-cheap-renewables
+  kind: article
+  title: Why did renewables become so cheap so fast?
+  url: https://ourworldindata.org/cheap-renewables-growth
+  licence: CC BY 4.0, Our World in Data
+- id: owid-safest-energy
+  kind: article
+  title: What are the safest and cleanest sources of energy?
+  url: https://ourworldindata.org/safest-sources-of-energy
+  licence: CC BY 4.0, Our World in Data
+- id: owid-co2-per-capita-article
+  kind: article
+  title: Per capita CO₂ emissions
+  url: https://ourworldindata.org/per-capita-co2
+  licence: CC BY 4.0, Our World in Data
+- id: chart-annual-co2
+  kind: chart
+  title: Annual CO₂ emissions
+  url: https://ourworldindata.org/grapher/annual-co2-emissions-per-country
+  licence: CC BY 4.0, Our World in Data
+  chart:
+    slug: annual-co2-emissions-per-country
+    min_year: 1990
+    entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]
+- id: chart-co2-per-capita
+  kind: chart
+  title: CO₂ emissions per capita
+  url: https://ourworldindata.org/grapher/co-emissions-per-capita
+  licence: CC BY 4.0, Our World in Data
+  chart: {slug: co-emissions-per-capita, min_year: 1990, entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]}
+- id: chart-renewables-electricity
+  kind: chart
+  title: Share of electricity from renewables
+  url: https://ourworldindata.org/grapher/share-electricity-renewables
+  licence: CC BY 4.0, Our World in Data
+  chart: {slug: share-electricity-renewables, min_year: 1990, entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]}
+- id: chart-fossil-share-energy
+  kind: chart
+  title: Share of primary energy from fossil fuels
+  url: https://ourworldindata.org/grapher/fossil-fuels-share-energy
+  licence: CC BY 4.0, Our World in Data
+  chart: {slug: fossil-fuels-share-energy, min_year: 1990, entities: [World, India, China, United States, European Union (27), Russia, Japan, Indonesia, Brazil, Germany, Saudi Arabia, Iran, High-income countries, Low-income countries, Africa]}
+- id: chart-temperature-anomaly
+  kind: chart
+  title: Global temperature anomaly
+  url: https://ourworldindata.org/grapher/temperature-anomaly
+  licence: CC BY 4.0, Our World in Data
+  chart: {slug: temperature-anomaly, min_year: 1990, entities: [World, Global, Northern Hemisphere, Southern Hemisphere]}
+- id: unep-egr-2026
+  kind: pdf
+  title: 'Emissions Gap Report 2026: The point of return'
+  url: https://wedocs.unep.org/server/api/core/bitstreams/8819b586-8d60-4aaf-bd0e-4a48d04759f2/content
+  licence: © UNEP. Reproduced for non-profit educational use with acknowledgement.
