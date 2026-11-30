@@ -151,3 +151,24 @@ def test_two_headings_on_one_page(tmp_path):
     secs = extract_pdf(ENTRY, tmp_path / "h.pdf")
     assert secs[0].heading == "2.2 Global emissions · 2.3 Emissions trends"
     assert secs[1].heading == "2.3 Emissions trends"
+
+
+def test_table_group_rows_prefix_following_rows():
+    t = [["Scenario", "Gap"], [None, "Median and range"], ["2030", None], ["Current policies", "9 (4–13)"],
+         ["2035", None, ], ["Current policies", "22 (18–28)"]]
+    assert table_to_lines(t) == ["Scenario: 2030 · Current policies | Gap (Median and range): 9 (4–13)",
+                                 "Scenario: 2035 · Current policies | Gap (Median and range): 22 (18–28)"]
+
+
+def test_subscript_two_restored_in_co2e():
+    from ingest.extract_pdf import fix_subscripts
+    assert fix_subscripts("Projected GHG emissions (GtCO e) 2") == "Projected GHG emissions (GtCO2e)"
+    assert fix_subscripts("a decline of 0.1 GtCO e from 2024") == "a decline of 0.1 GtCO2e from 2024"
+    assert fix_subscripts("of CO equivalent (GtCO e)") == "of CO2 equivalent (GtCO2e)"
+    assert fix_subscripts("CO emissions from fossil") == "CO2 emissions from fossil"
+    assert fix_subscripts("COP30 and CO2e stay") == "COP30 and CO2e stay"
+
+
+def test_spanning_header_fills_right_under_sub_header():
+    t = [["Scenario", "Projected (GtCO2e)", None], [None, "2030", "2035"], ["Current policies", "57", "55"]]
+    assert table_to_lines(t) == ["Scenario: Current policies | Projected (GtCO2e) (2030): 57 | Projected (GtCO2e) (2035): 55"]
