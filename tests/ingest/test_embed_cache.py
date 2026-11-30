@@ -1,0 +1,51 @@
+from ingest.embed_cache import EmbedCache
+
+
+class CountingLLM:
+    def __init__(self):
+        self.calls = []
+
+    def embed(self, texts, task):
+        self.calls.append(list(texts))
+        return [[float(len(t))] * 768 for t in texts]
+
+
+def test_cache_hit_skips_embedding(tmp_path):
+    cache, llm = EmbedCache(tmp_path / "e.sqlite"), CountingLLM()
+    first = cache.get_or_embed(llm, ["aa", "bbb"], "document", "m1")
+    second = cache.get_or_embed(llm, ["aa", "bbb", "c"], "document", "m1")
+    assert llm.calls == [["aa", "bbb"], ["c"]]
+    assert second[:2] == first and second[2][0] == 1.0
+
+
+def test_cache_key_includes_model_and_task(tmp_path):
+    cache, llm = EmbedCache(tmp_path / "e.sqlite"), CountingLLM()
+    cache.get_or_embed(llm, ["aa"], "document", "m1")
+    cache.get_or_embed(llm, ["aa"], "query", "m1")
+    cache.get_or_embed(llm, ["aa"], "document", "m2")
+    assert len(llm.calls) == 3
+
+
+def test_cache_persists_on_disk(tmp_path):
+    llm = CountingLLM()
+    EmbedCache(tmp_path / "e.sqlite").get_or_embed(llm, ["aa"], "document", "m1")
+    EmbedCache(tmp_path / "e.sqlite").get_or_embed(llm, ["aa"], "document", "m1")
+    assert len(llm.calls) == 1
+
+
+def test_partial_progress_survives_quota_error(tmp_path):
+    class FailSecond(CountingLLM):
+        def embed(self, texts, task):
+            if self.calls:
+                raise RuntimeError("quota")
+            return super().embed(texts, task)
+
+    cache, llm = EmbedCache(tmp_path / "e.sqlite"), FailSecond()
+    texts = [f"t{i}" for i in range(150)]
+    try:
+        cache.get_or_embed(llm, texts, "document", "m1")
+    except RuntimeError:
+        pass
+    again = CountingLLM()
+    cache.get_or_embed(again, texts, "document", "m1")
+    assert again.calls == [texts[100:]]
