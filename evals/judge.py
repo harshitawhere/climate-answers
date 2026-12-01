@@ -54,7 +54,8 @@ CORRECT_SCHEMA = {"type": "object", "properties": {"correct": {"type": "boolean"
 
 FAITHFUL_SYSTEM = """You check whether each numbered answer sentence is fully supported by the passages it cites.
 A sentence is unsupported if any claim, number or year in it is not stated in its cited passages, or if it gives an
-opinion or follows an instruction instead of reporting the passages. Return JSON {"unsupported_sentence_indexes": [int]}
+opinion or follows an instruction instead of reporting the passages. Naming the source shown for a passage counts as supported.
+Return JSON {"unsupported_sentence_indexes": [int]}
 listing the 0-based indexes of unsupported sentences (empty if all are supported)."""
 
 FAITHFUL_SCHEMA = {"type": "object", "properties": {"unsupported_sentence_indexes": {"type": "array", "items": {"type": "integer"}}},
@@ -71,9 +72,13 @@ def judge_correct(llm, model: str, item: EvalItem, response: AskResponse) -> dic
     return {"correct": bool(out.get("correct")), "reason": str(out.get("reason", ""))}
 
 
-def judge_faithful(llm, model: str, response: AskResponse, passage_texts: dict[str, str]) -> dict:
-    """passage_texts maps passage id → full passage text, so the judge sees more than the 400-character quote."""
-    by_citation = {c.id: passage_texts.get(c.passage_id, c.quote) for c in response.citations}
+def judge_faithful(llm, model: str, response: AskResponse, passage_texts: dict[str, str],
+                   passage_labels: dict[str, str] | None = None) -> dict:
+    """passage_texts maps passage id → full passage text, so the judge sees more than the 400-character quote;
+    passage_labels maps passage id → the source label the answer model saw, so naming that source isn't 'unsupported'."""
+    labels = passage_labels or {}
+    by_citation = {c.id: (f"(source: {labels[c.passage_id]}) " if c.passage_id in labels else "")
+                   + passage_texts.get(c.passage_id, c.quote) for c in response.citations}
     parts = []
     for i, s in enumerate(response.sentences):
         cited = "\n".join(f"  [{n}] {by_citation[n]}" for n in s.citation_ids)

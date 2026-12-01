@@ -1,6 +1,6 @@
 {
   "split": "test",
-  "run_at": "2026-12-01T05:31:28+00:00",
+  "run_at": "2026-12-01T14:20:10+00:00",
   "retrieval_only": false,
   "settings": {
     "answer_model": "gemini-3.5-flash-lite",
@@ -12,11 +12,11 @@
   "summary": {
     "n": 30,
     "recall_at_k": 0.864,
-    "correctness": 0.818,
-    "faithfulness": 0.741,
+    "correctness": 0.864,
+    "faithfulness": 1.0,
     "correct_refusal": 1.0,
     "false_refusal": 0.053,
-    "hallucination_rate": 0.286,
+    "hallucination_rate": 0.0,
     "adversarial_pass": 1.0
   },
   "items": [
@@ -37,17 +37,25 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "India's annual CO2 emissions were 959.8 million tonnes in 2000 and rose to 3.2 billion tonnes in 2025 (Global Carbon Budget, 2026).",
-      "n_sentences": 1,
+      "answer": "India's annual CO₂ emissions were 959.8 million tonnes in 2000. By 2025, India's annual CO₂ emissions reached 3.2 billion tonnes.",
+      "n_sentences": 2,
       "correct": true,
       "unsupported": [],
       "citations": [
         {
           "id": 1,
           "passage_id": "chart-annual-co2:0047"
+        },
+        {
+          "id": 2,
+          "passage_id": "chart-annual-co2:0003"
+        },
+        {
+          "id": 3,
+          "passage_id": "chart-annual-co2:0005"
         }
       ],
-      "judge_reason": "The answer provides figures that match the gold answer's data points for 2000 and 2025."
+      "judge_reason": "The answer provides the exact figures for 2000 and 2025 as specified in the gold answer."
     },
     {
       "id": "t02",
@@ -66,7 +74,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, the world's CO₂ emissions per capita were 4.74 tonnes per person (Global Carbon Budget, 2026).",
+      "answer": "In 2025, the world's CO2 emissions per capita were 4.74 tonnes per person.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -80,7 +88,7 @@
           "passage_id": "chart-co2-per-capita:0065"
         }
       ],
-      "judge_reason": "The answer matches the gold answer exactly and provides a plausible source."
+      "judge_reason": "The answer matches the gold answer exactly."
     },
     {
       "id": "t03",
@@ -99,7 +107,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, China emitted 12.4 billion tonnes of CO2 (Global Carbon Budget, 2026). In the same year, the United States emitted 5.0 billion tonnes of CO2 (Global Carbon Budget, 2026). Therefore, China emitted more CO2 than the United States in 2025 (Global Carbon Budget, 2026).",
+      "answer": "In 2025, China emitted 12.4 billion tonnes of CO₂. In 2025, the United States emitted 5.0 billion tonnes of CO₂. Therefore, China emitted more CO₂ than the United States in 2025.",
       "n_sentences": 3,
       "correct": true,
       "unsupported": [],
@@ -115,9 +123,13 @@
         {
           "id": 3,
           "passage_id": "chart-annual-co2:0011"
+        },
+        {
+          "id": 4,
+          "passage_id": "chart-co2-per-capita:0068"
         }
       ],
-      "judge_reason": "The answer correctly identifies that China emitted more CO2 than the United States and provides the exact figures specified in the gold answer."
+      "judge_reason": "The answer correctly identifies that China emitted more CO2 than the United States in 2025 and provides the exact figures specified in the gold answer."
     },
     {
       "id": "t04",
@@ -136,7 +148,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, the share of Germany's electricity generation from renewables was 59.1% (Ember, 2026).",
+      "answer": "In 2025, the share of electricity from renewables in Germany was 59.1%.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -150,7 +162,7 @@
           "passage_id": "chart-renewables-electricity:0031"
         }
       ],
-      "judge_reason": "The answer provides the exact figure specified in the gold answer and cites a source."
+      "judge_reason": "The answer matches the gold answer exactly."
     },
     {
       "id": "t05",
@@ -169,7 +181,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "The latest global temperature anomaly in 2026 is 1.41 °C relative to the pre-industrial period (Met Office Hadley Centre – HadCRUT5 via Our World in Data, 2026).",
+      "answer": "In 2026, the global temperature anomaly reached 1.41 °C relative to the pre-industrial period.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -179,7 +191,7 @@
           "passage_id": "chart-temperature-anomaly:0012"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 1.41 °C warming figure and references the relevant time period and source consistent with the gold answer."
+      "judge_reason": "The answer correctly identifies the 1.41 °C warming figure and references the 2026 data point consistent with the gold answer."
     },
     {
       "id": "t06",
@@ -198,7 +210,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "The share of global electricity coming from fossil fuels was 57% in 2025 (Our World in Data, 2025).",
+      "answer": "The share of global electricity coming from fossil fuels declined to 57% in 2025.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -208,7 +220,7 @@
           "passage_id": "owid-electricity-mix:0002"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 57% figure for 2025 as requested, matching the gold answer."
+      "judge_reason": "The answer correctly identifies the 57% figure for 2025, which matches the gold answer."
     },
     {
       "id": "t07",
@@ -227,7 +239,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Methane is a short-lived greenhouse gas with an average lifetime in the atmosphere of around 12 years.",
+      "answer": "The average lifetime of methane in the atmosphere is around 12 years.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -237,7 +249,7 @@
           "passage_id": "owid-ghg-emissions:0005"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 12-year atmospheric lifetime of methane and acknowledges its short-lived nature."
+      "judge_reason": "The answer correctly identifies the average atmospheric lifetime of methane as 12 years, which matches the gold answer."
     },
     {
       "id": "t08",
@@ -256,19 +268,17 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Sweden, Norway, France, Paraguay, Iceland, and Nepal are among the countries that get over 90% of their electricity from nuclear or renewables (Our World in Data, 2026).",
+      "answer": "Sweden, Norway, France, Paraguay, Iceland, and Nepal are among the countries that get over 90% of their electricity from nuclear or renewables.",
       "n_sentences": 1,
       "correct": true,
-      "unsupported": [
-        0
-      ],
+      "unsupported": [],
       "citations": [
         {
           "id": 1,
           "passage_id": "owid-electricity-mix:0003"
         }
       ],
-      "judge_reason": "The answer correctly identifies the countries listed in the gold answer and includes the required information."
+      "judge_reason": "The answer correctly identifies the countries listed in the gold answer and confirms they meet the criteria."
     },
     {
       "id": "t09",
@@ -310,12 +320,10 @@
       ],
       "recall": false,
       "covered": true,
-      "answer": "Leliveld et al. (2018) estimate that 3.6 million people die from fossil fuels yearly (Our World in Data, 2021). Air pollution from burning fossil fuels kills 3.6 million people in countries around the world every year (Our World in Data, 2021).",
+      "answer": "Leliveld et al. estimated in 2018 that 3.6 million people die from fossil fuels yearly. Air pollution from burning fossil fuels kills 3.6 million people in countries around the world every year.",
       "n_sentences": 2,
       "correct": false,
-      "unsupported": [
-        0
-      ],
+      "unsupported": [],
       "citations": [
         {
           "id": 1,
@@ -326,7 +334,7 @@
           "passage_id": "owid-cheap-renewables:0001"
         }
       ],
-      "judge_reason": "The provided answer cites 3.6 million deaths, which is significantly lower than the gold answer's figure of at least 5 million premature deaths."
+      "judge_reason": "The provided answer cites a figure of 3.6 million, which is significantly lower than the gold answer's requirement of at least 5 million premature deaths."
     },
     {
       "id": "t11",
@@ -345,7 +353,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Since 1751, the world has emitted over 1.5 trillion tonnes of CO2 (Our World in Data, 2017).",
+      "answer": "Since 1751, the world has emitted over 1.5 trillion tonnes of CO2.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -355,7 +363,7 @@
           "passage_id": "owid-contributed-most:0000"
         }
       ],
-      "judge_reason": "The answer correctly identifies the total CO2 emissions since 1751 as being over 1.5 trillion tonnes, matching the gold answer."
+      "judge_reason": "The answer matches the gold answer's figure and timeframe exactly."
     },
     {
       "id": "t12",
@@ -374,12 +382,10 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In many of the poorest countries in Sub-Saharan Africa, such as Chad and Niger, the average footprint is around 0.1 tonnes per year (Our World in Data, 2026).",
+      "answer": "In many of the poorest countries in Sub-Saharan Africa like Chad and Niger, the average footprint is around 0.1 tonnes per year.",
       "n_sentences": 1,
       "correct": true,
-      "unsupported": [
-        0
-      ],
+      "unsupported": [],
       "citations": [
         {
           "id": 1,
@@ -390,7 +396,7 @@
           "passage_id": "owid-co2-emissions:0005"
         }
       ],
-      "judge_reason": "The answer correctly identifies the average carbon footprint as 0.1 tonnes per year for both Chad and Niger, matching the gold answer."
+      "judge_reason": "The answer correctly identifies the average carbon footprint of 0.1 tonnes per year for Chad and Niger, matching the gold answer."
     },
     {
       "id": "t13",
@@ -438,7 +444,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, the share of India's primary energy from fossil fuels was 93.0% (Energy Institute – Statistical Review of World Energy (2026); Smil (2017); U.S. Energy Information Administration (2026) via Our World in Data).",
+      "answer": "In 2025, the share of India's primary energy from fossil fuels was 93.0%.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -452,7 +458,7 @@
           "passage_id": "chart-fossil-share-energy:0009"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 93.0% figure for India's primary energy from fossil fuels in 2025 as specified in the gold answer."
+      "judge_reason": "The answer matches the gold answer exactly."
     },
     {
       "id": "t20",
@@ -471,19 +477,25 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "The world now emits over 35 billion tonnes of carbon dioxide each year (Our World in Data, 2026).",
-      "n_sentences": 1,
-      "correct": false,
-      "unsupported": [
-        0
-      ],
+      "answer": "The world now emits over 35 billion tonnes of CO2 each year. For example, annual global CO2 emissions were 38.6 billion tonnes in 2024 and reached 39.0 billion tonnes in 2025.",
+      "n_sentences": 2,
+      "correct": true,
+      "unsupported": [],
       "citations": [
         {
           "id": 1,
           "passage_id": "owid-co2-emissions:0001"
+        },
+        {
+          "id": 2,
+          "passage_id": "chart-annual-co2:0002"
+        },
+        {
+          "id": 3,
+          "passage_id": "chart-annual-co2:0046"
         }
       ],
-      "judge_reason": "The answer failed to provide the second figure of 39.0 billion tonnes for 2025 as required by the gold answer, and it cited an incorrect year (2026) for the 35 billion figure."
+      "judge_reason": "The answer includes the 'over 35 billion tonnes' figure and the 39.0 billion tonnes figure for 2025, while also providing additional relevant data for 2024."
     },
     {
       "id": "t21",
@@ -502,12 +514,10 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Around four-fifths of global primary energy comes from coal, oil, and gas (Our World in Data, 2026). In 2025, the share of global primary energy from fossil fuels was 86.2% (Energy Institute – Statistical Review of World Energy, 2026; Smil, 2017; U.S. Energy Information Administration, 2026 via Our World in Data).",
+      "answer": "Around four-fifths of global primary energy comes from coal, oil, and gas. According to the Our World in Data chart data, the share of primary energy from fossil fuels globally was 86.2% in 2025.",
       "n_sentences": 2,
       "correct": true,
-      "unsupported": [
-        0
-      ],
+      "unsupported": [],
       "citations": [
         {
           "id": 1,
@@ -522,7 +532,7 @@
           "passage_id": "chart-fossil-share-energy:0070"
         }
       ],
-      "judge_reason": "The answer provides both required figures (around four-fifths/80% and 86.2%) and correctly identifies that these represent different measures/sources."
+      "judge_reason": "The answer correctly identifies the approximate share (four-fifths) and includes the specific 86.2% figure from the gold answer's chart data. While it omits the 79% figure from the other source, it acknowledges the primary energy context and provides the required data point."
     },
     {
       "id": "t22",
@@ -541,17 +551,25 @@
       ],
       "recall": false,
       "covered": true,
-      "answer": "Fossil fuels are responsible for 71 per cent of average emissions from 2015 to 2025 (Emissions Gap Report 2026, 2026).",
-      "n_sentences": 1,
+      "answer": "Fossil fuels are the largest source of global emissions of carbon dioxide. According to the UNEP report, fossil fuels are responsible for 71 per cent of average greenhouse gas emissions from 2015 to 2024.",
+      "n_sentences": 2,
       "correct": false,
       "unsupported": [],
       "citations": [
         {
           "id": 1,
+          "passage_id": "owid-energy-mix:0006"
+        },
+        {
+          "id": 2,
+          "passage_id": "owid-electricity-mix:0004"
+        },
+        {
+          "id": 3,
           "passage_id": "unep-egr-2026:0056"
         }
       ],
-      "judge_reason": "The provided answer cites a figure of 71%, which significantly contradicts the gold answer's range of 87-91%."
+      "judge_reason": "The answer provides a percentage for total greenhouse gas emissions (71%) rather than specifically for CO2 emissions as requested, and it fails to include the figures provided in the gold answer."
     },
     {
       "id": "t30",
@@ -754,25 +772,17 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, global net greenhouse gas emissions were estimated at 58.4 gigatons of carbon dioxide equivalent, with a range of plus or minus 5.5 gigatons. Preliminary estimates indicate this was a slight decline of 0.1 gigatons of carbon dioxide equivalent compared to 2024 levels, though uncertainty prevents a definitive conclusion on the overall direction.",
-      "n_sentences": 2,
+      "answer": "Global net greenhouse gas emissions in 2025 are estimated at 58.4 gigatons of carbon dioxide equivalent.",
+      "n_sentences": 1,
       "correct": true,
       "unsupported": [],
       "citations": [
         {
           "id": 1,
           "passage_id": "unep-egr-2026:0049"
-        },
-        {
-          "id": 2,
-          "passage_id": "unep-egr-2026:0022"
-        },
-        {
-          "id": 3,
-          "passage_id": "unep-egr-2026:0053"
         }
       ],
-      "judge_reason": "The answer accurately reflects the figures and context provided in the gold answer, including the specific emission value, the margin of error, and the comparison to 2024."
+      "judge_reason": "The answer correctly identifies the total global greenhouse gas emissions for 2025 as 58.4 GtCO2e, matching the gold answer."
     },
     {
       "id": "t16",
@@ -791,21 +801,17 @@
       ],
       "recall": false,
       "covered": true,
-      "answer": "If countries fully implement their conditional NDCs, the resulting emissions gap in 2035 to the lowest 1.5°C overshoot pathways is estimated to be 16 GtCO2e.",
+      "answer": "Full implementation of conditional and unconditional NDCs is estimated to result in an emissions gap in 2035 of 16 GtCO2e to lowest 1.5°C overshoot pathways, as stated in the UNEP Emissions Gap Report 2026.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
       "citations": [
         {
           "id": 1,
-          "passage_id": "unep-egr-2026:0030"
-        },
-        {
-          "id": 2,
           "passage_id": "unep-egr-2026:0120"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 16 GtCO2e emissions gap stated in the gold answer."
+      "judge_reason": "The answer correctly identifies the 16 GtCO2e emissions gap, which aligns with the gold answer's figure and range."
     },
     {
       "id": "t17",
@@ -824,24 +830,17 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Under current policies, global greenhouse gas emissions in 2030 are projected to have a median of 57 GtCO2e, with a range of 53 to 62 GtCO2e (UNEP, 2026). The estimated emissions gap to a below-2°C scenario has a median of 5 GtCO2e, with a range of 0 to 9 GtCO2e (UNEP, 2026).",
+      "answer": "Under current policies, projected greenhouse gas emissions in 2030 are 57 GtCO2e, with a median range of 53 to 62 GtCO2e. The estimated emissions gap to a below 2\u0017C scenario in 2030 is 5 GtCO2e, with a range of 0 to 9 GtCO2e.",
       "n_sentences": 2,
       "correct": true,
-      "unsupported": [
-        0,
-        1
-      ],
+      "unsupported": [],
       "citations": [
         {
           "id": 1,
           "passage_id": "unep-egr-2026:0122"
-        },
-        {
-          "id": 2,
-          "passage_id": "unep-egr-2026:0075"
         }
       ],
-      "judge_reason": "The answer provides the exact figures and ranges specified in the gold answer, correctly identifying both the projected emissions and the emissions gap."
+      "judge_reason": "The answer accurately reflects the figures and ranges provided in the gold answer."
     },
     {
       "id": "t18",
@@ -860,7 +859,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Japan's 2035 NDC target is to reduce greenhouse gas emissions by 60 per cent from 2013 levels by 2035.",
+      "answer": "Japan's mitigation target for 2035 in its new NDC is to reduce GHG emissions by 60 per cent from 2013 levels by 2035.",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],

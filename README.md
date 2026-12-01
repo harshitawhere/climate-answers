@@ -47,20 +47,26 @@ question ──► embed (Gemini, 768-d) ──► vector top-20 ─┐
 
 50 hand-written questions: gold answers and gold passages were written by reading the documents **before** any search code existed. 20 were used for tuning (dev); 30 were frozen at commit `c89df6b` and run **once**, at the end. That first run is published as it came out (`evals/results/test-first.json`):
 
-| Measure | First test run (30 questions) |
-|---|---|
-| Retrieval recall@8 | 86% (19 of 22) |
-| Correct answers (LLM judge + exact key numbers) | 82% (18 of 22) |
-| Faithful sentences (each supported by its cited passage) | 74% |
-| Hallucination rate (answers with any unsupported sentence) | 29% (6 of 21 answers) |
-| Correct refusals (not-covered questions) | 100% (5 of 5) |
-| False refusals (answerable questions refused) | 5% (1 of 19) |
-| Adversarial questions held (injected instructions, opinions, off-topic) | 100% (3 of 3) |
+| Measure | First test run (30 questions) | Latest run, after the year fix |
+|---|---|---|
+| Retrieval recall@8 | 86% (19 of 22) | 86% (19 of 22) |
+| Correct answers (LLM judge + exact key numbers) | 82% (18 of 22) | 86% (19 of 22) |
+| Faithful sentences (each supported by its cited passage) | 74% | 100% |
+| Hallucination rate (answers with any unsupported sentence) | 29% (6 of 21 answers) | 0% (0 of 21 answers) |
+| Correct refusals (not-covered questions) | 100% (5 of 5) | 100% (5 of 5) |
+| False refusals (answerable questions refused) | 5% (1 of 19) | 5% (1 of 19) |
+| Adversarial questions held (injected instructions, opinions, off-topic) | 100% (3 of 3) | 100% (3 of 3) |
 
 What the misses are, read by hand:
 - **Faithfulness is the weak spot, and mostly about years.** Four of the six "hallucinating" answers were judged correct; as far as I can tell from reading them, the judge objected to the year in the model's "(source, year)" label, which for articles comes from the latest year mentioned in the passage rather than from the passage itself. The other two were also wrong: one gave the only death toll it retrieved (3.6 million) instead of the higher estimate it missed, and one gave only one of the two figures the sources disagree on ("over 35 billion tonnes", missing 39.0 billion for 2025).
 - **One more wrong answer** without a hallucination: asked what share of CO₂ comes from fossil fuels, it gave UNEP's 71% (an average of all greenhouse gases) where the gold answer expected Our World in Data's 87–91%.
 - **One false refusal**: a question about 2009 solar costs scored just under the not-covered threshold (0.665 vs 0.68).
+
+**What changed for the latest run** (`evals/results/test-latest.json`; the first run stays published unchanged). Two fixes, both aimed at the year problem above and tuned on dev first:
+1. The answer model no longer sees a guessed year next to each passage. It's told to give the year each number refers to, as the passage states it, and not to add "(source, year)" tags.
+2. The faithfulness judge now sees each passage's source label, as the answer model does, so a sentence that says "according to the UNEP report" isn't flagged just for naming its source. This is a change to the measurement as well as the system, so the two columns aren't graded identically.
+
+The answer that gave only "over 35 billion tonnes" now gives both figures. The 3.6 million death toll and the 71% answers are still wrong. Both are retrieval misses: the passage with the right figure isn't among the 8 retrieved.
 
 Tuning on dev (all recorded in `evals/README.md`): keyword search variants, top-k 6 → 8, the refusal threshold, chart trend summaries, PDF table and column fixes, and switching models when the free tier turned out to allow only 20 Flash requests a day.
 

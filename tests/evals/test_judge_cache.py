@@ -63,3 +63,15 @@ def test_busy_model_waits_and_retries(tmp_path):
     llm = CachedLLM(BusyOnce({"correct": True, "reason": "ok"}), tmp_path, sleep=waits.append)
     assert judge_correct(llm, "m", ITEM, RESP)["correct"] is True
     assert waits == [65]
+
+
+def test_faithfulness_judge_sees_source_labels(tmp_path):
+    class Spy(FakeLLM):
+        def generate_json(self, model, system, user, schema):
+            self.system, self.user = system, user
+            return super().generate_json(model, system, user, schema)
+
+    spy = Spy({"unsupported_sentence_indexes": []})
+    judge_faithful(CachedLLM(spy, tmp_path), "m", RESP, {"s:0001": "Full passage text."}, {"s:0001": "UNEP Emissions Gap Report 2026 · page 41"})
+    assert "(source: UNEP Emissions Gap Report 2026 · page 41)" in spy.user
+    assert "Naming the source shown for a passage counts as supported" in spy.system

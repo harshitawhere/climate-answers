@@ -9,7 +9,7 @@ import datetime as dt
 import json
 from pathlib import Path
 
-from app.answer import answer_question
+from app.answer import _label, answer_question
 from app.config import load_settings
 from app.db import connect
 from app.llm import GeminiLLM
@@ -63,7 +63,8 @@ def run(split: str, retrieval_only: bool) -> dict:
                        citations=[{"id": c.id, "passage_id": c.passage_id} for c in resp.citations])
             if resp.covered:
                 texts = {p.id: p.text for p in passages}
-                row["unsupported"] = judge_faithful(llm, settings.judge_model, resp, texts)["unsupported_sentence_indexes"]
+                labels = {p.id: _label(p) for p in passages}
+                row["unsupported"] = judge_faithful(llm, settings.judge_model, resp, texts, labels)["unsupported_sentence_indexes"]
                 if item.kind in ("answerable", "conflict"):
                     verdict = judge_correct(llm, settings.judge_model, item, resp)
                     row["correct"] = verdict["correct"] and numbers_present(row["answer"], item.key_numbers)
