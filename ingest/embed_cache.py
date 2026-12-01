@@ -2,11 +2,14 @@
 
 import hashlib
 import json
+import math
 import sqlite3
 import time
 from pathlib import Path
 
-BATCH = 100
+MAX_TEXTS = 60  # free tier: 100 embedding requests (texts) per minute
+MAX_TOKENS = 20_000  # free tier: 30,000 tokens per minute; estimate is words × 1.5
+PAUSE_S = 61  # between batches, so each minute holds at most one batch
 WAIT_S = 65  # free tier counts each text as a request: 100 per minute
 RETRIES = 3
 
@@ -30,8 +33,9 @@ class EmbedCache:
             if row:
                 found[k] = json.loads(row[0])
         todo = [(k, t) for k, t in zip(keys, texts) if k not in found]
-        for i in range(0, len(todo), BATCH):  # commit each batch, so a quota error keeps earlier work
-            batch = todo[i:i + BATCH]
+        for n, batch in enumerate(_batches(todo)):  # commit each batch, so a quota error keeps earlier work
+            if n:
+                self.sleep(PAUSE_S)
             vectors = self._embed_with_retry(llm, [t for _, t in batch], task)
             with self.db:
                 for (k, _), v in zip(batch, vectors):
@@ -50,3 +54,21 @@ class EmbedCache:
                     raise
                 print(f"embedding quota reached; waiting {WAIT_S}s")
                 self.sleep(WAIT_S)
+
+
+def _estimate_tokens(text: str) -> int:
+    return math.ceil(len(text.split()) * 1.5)
+
+
+def _batches(todo: list[tuple[str, str]]) -> list[list[tuple[str, str]]]:
+    batches, current, tokens = [], [], 0
+    for item in todo:
+        t = _estimate_tokens(item[1])
+        if current and (len(current) == MAX_TEXTS or tokens + t > MAX_TOKENS):
+            batches.append(current)
+            current, tokens = [], 0
+        current.append(item)
+        tokens += t
+    if current:
+        batches.append(current)
+    return batches

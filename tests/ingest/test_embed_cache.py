@@ -40,7 +40,7 @@ def test_partial_progress_survives_quota_error(tmp_path):
                 raise RuntimeError("quota")
             return super().embed(texts, task)
 
-    cache, llm = EmbedCache(tmp_path / "e.sqlite"), FailSecond()
+    cache, llm = EmbedCache(tmp_path / "e.sqlite", sleep=lambda s: None), FailSecond()
     texts = [f"t{i}" for i in range(150)]
     try:
         cache.get_or_embed(llm, texts, "document", "m1")
@@ -48,7 +48,7 @@ def test_partial_progress_survives_quota_error(tmp_path):
         pass
     again = CountingLLM()
     cache.get_or_embed(again, texts, "document", "m1")
-    assert again.calls == [texts[100:]]
+    assert again.calls[0][0] == texts[60] and sum(len(c) for c in again.calls) == 90
 
 
 def test_busy_waits_a_minute_and_retries(tmp_path):
@@ -81,3 +81,14 @@ def test_busy_gives_up_after_retries(tmp_path):
     with pytest.raises(LLMBusy):
         EmbedCache(tmp_path / "e.sqlite", sleep=waits.append).get_or_embed(AlwaysBusy(), ["aa"], "document", "m1")
     assert len(waits) == 3
+
+
+def test_batches_respect_text_and_token_budgets_and_pause_between(tmp_path):
+    from ingest.embed_cache import MAX_TEXTS, PAUSE_S
+
+    waits, llm = [], CountingLLM()
+    long_text = "word " * 2000  # ~3,000 estimated tokens
+    texts = [f"short {i}" for i in range(MAX_TEXTS + 5)] + [long_text + str(i) for i in range(12)]
+    EmbedCache(tmp_path / "e.sqlite", sleep=waits.append).get_or_embed(llm, texts, "document", "m1")
+    assert [len(c) for c in llm.calls] == [MAX_TEXTS, 5 + 6, 6]  # 20k-token budget fits 6 long texts
+    assert waits == [PAUSE_S] * 2
