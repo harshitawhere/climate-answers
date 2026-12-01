@@ -6,8 +6,8 @@ from dataclasses import dataclass
 
 # Google's rolling aliases (2026-11-30). Override with ANSWER_MODEL / JUDGE_MODEL / EMBED_MODEL
 # after checking the current free-tier names with client.models.list().
-DEFAULT_ANSWER_MODEL = "gemini-3.5-flash"
-DEFAULT_JUDGE_MODEL = "gemini-3.5-flash-lite"
+DEFAULT_ANSWER_MODEL = "gemini-3.5-flash-lite"  # free tier Flash allows only 20 requests a day
+DEFAULT_JUDGE_MODEL = "gemini-3.1-flash-lite"  # a different model, so judging has its own quota
 DEFAULT_EMBED_MODEL = "gemini-embedding-001"
 
 REQUIRED = ("GEMINI_API_KEY", "DATABASE_URL")

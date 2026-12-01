@@ -26,4 +26,4 @@ def test_load_settings_overrides():
 
 def test_default_models_are_pinned_free_tier_names():
     s = load_settings({"GEMINI_API_KEY": "k", "DATABASE_URL": "postgresql://x"})
-    assert (s.answer_model, s.judge_model, s.embed_model) == ("gemini-3.5-flash", "gemini-3.5-flash-lite", "gemini-embedding-001")
+    assert (s.answer_model, s.judge_model, s.embed_model) == ("gemini-3.5-flash-lite", "gemini-3.1-flash-lite", "gemini-embedding-001")
