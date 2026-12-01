@@ -23,7 +23,7 @@ def apply_schema(conn: psycopg.Connection) -> None:
     conn.commit()
 
 
-_COLUMNS = "id, source_id, kind, title, url, heading, page, year, text"
+_COLUMNS = "id, source_id, kind, title, url, heading, page, year, text, anchor"
 
 
 def vector_search(conn, query_vec: list[float], n: int):
@@ -34,7 +34,7 @@ def vector_search(conn, query_vec: list[float], n: int):
     with conn.cursor() as cur:
         cur.execute(f"select {_COLUMNS}, 1 - (embedding <=> %s) as sim from chunks order by embedding <=> %s limit %s",
                     (Vector(query_vec), Vector(query_vec), n))
-        return [Passage(*row) for row in cur.fetchall()]
+        return [Passage(*row[:9], similarity=row[10], anchor=row[9]) for row in cur.fetchall()]
 
 
 def text_search(conn, question: str, n: int):
@@ -43,4 +43,4 @@ def text_search(conn, question: str, n: int):
     with conn.cursor() as cur:
         cur.execute(f"select {_COLUMNS} from chunks, websearch_to_tsquery('english', %s) q"
                     " where tsv @@ q order by ts_rank_cd(tsv, q) desc limit %s", (question, n))
-        return [Passage(*row) for row in cur.fetchall()]
+        return [Passage(*row[:9], anchor=row[9]) for row in cur.fetchall()]
