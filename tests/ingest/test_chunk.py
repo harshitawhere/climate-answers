@@ -59,3 +59,8 @@ def test_chunk_year_comes_from_its_own_text():
     chunks = chunk_sections([sec("\n".join(lines), kind="chart", year=2025)], target_tokens=100, overlap_tokens=0)
     assert chunks[0].year < 2025
     assert chunks[-1].year == 2025
+
+
+def test_pdf_chunk_keeps_report_year_not_years_in_text():
+    [c] = chunk_sections([sec("Targets were first set in 2018 and revised in 2025.", kind="pdf", page=4, year=2026)])
+    assert c.year == 2026

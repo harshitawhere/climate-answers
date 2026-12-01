@@ -53,7 +53,8 @@ def chunk_sections(sections: list[Section], target_tokens: int = 400, overlap_to
         n = counters[section.source_id]
         counters[section.source_id] += 1
         chunks.append(Chunk(f"{section.source_id}:{n:04d}", section.source_id, section.kind, section.title, section.url,
-                            section.heading, section.anchor, section.page, latest_year(text), text))
+                            section.heading, section.anchor, section.page,
+                            section.year if section.kind == "pdf" else latest_year(text), text))
 
     for section in sections:
         current: list[str] = []

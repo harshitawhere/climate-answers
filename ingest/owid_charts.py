@@ -52,3 +52,20 @@ def chart_sections(entry: SourceEntry, csv_text: str, metadata: dict) -> list[Se
         sections.append(Section(entry.id, entry.title, url, f"{entry.title} · {entity}", None, None,
                                 points[-1][0], "\n".join(lines), "chart"))
     return sections
+
+
+def chart_summaries(entry: SourceEntry, csv_text: str, metadata: dict) -> list[Section]:
+    """One short section per entity: first year, every fifth year and the latest, so trend questions
+    find the start and end values together even when the full series spans several chunks."""
+    sections = []
+    for full in chart_sections(entry, csv_text, metadata):
+        lines = full.text.splitlines()
+        parsed = [(int(l.split(" · ")[2]), l.split(" · ")[3]) for l in lines]
+        first, last = parsed[0][0], parsed[-1][0]
+        keep = [(y, v) for y, v in parsed if y in (first, last) or y % 5 == 0]
+        entity = lines[0].split(" · ")[0]
+        source = lines[0].split(" · source: ")[1]
+        points = " · ".join(f"{y}: {v}" + (" (latest)" if y == last else "") for y, v in keep)
+        text = f"{entity} · {entry.title} · trend {first}–{last} · {points} · source: {source}"
+        sections.append(Section(entry.id, entry.title, full.url, f"{full.heading} · summary", None, None, last, text, "chart"))
+    return sections

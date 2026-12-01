@@ -52,3 +52,16 @@ def test_chart_section_metadata():
     s = chart_sections(ENTRY, CSV, META)[0]
     assert s.kind == "chart" and s.year == 2023 and s.page is None
     assert s.url == "https://ourworldindata.org/grapher/annual-co2-emissions-per-country?country=IND"
+
+
+def test_chart_summary_has_start_milestones_and_latest():
+    from ingest.owid_charts import chart_summaries
+
+    csv_text = CSV + "India,IND,2003,1100000000\nIndia,IND,2005,1200000000\n"
+    [india, world] = chart_summaries(ENTRY, csv_text, META)
+    assert india.heading == "Annual CO₂ emissions · India · summary"
+    assert india.text == ("India · Annual CO₂ emissions · trend 2000–2023 · 2000: 1.0 billion tonnes · "
+                          "2005: 1.2 billion tonnes · 2023: 3.1 billion tonnes (latest) · "
+                          "source: Global Carbon Budget (2026) via Our World in Data")
+    assert india.kind == "chart" and india.year == 2023 and india.url.endswith("?country=IND")
+    assert world.text.startswith("World · Annual CO₂ emissions · trend 2023–2023")

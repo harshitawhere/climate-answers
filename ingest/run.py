@@ -16,7 +16,7 @@ from ingest.extract_html import extract_article
 from ingest.extract_pdf import extract_pdf
 from ingest.fetch import RAW_DIR, fetch_all, load_manifest
 from ingest.load import load
-from ingest.owid_charts import chart_sections
+from ingest.owid_charts import chart_sections, chart_summaries
 from ingest.types import Section
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -42,7 +42,8 @@ def extract_all(raw_dir: Path = RAW_DIR) -> list[Section]:
             sections += extract_pdf(e, raw_dir / f"{e.id}.pdf")
         else:
             meta = json.loads((raw_dir / f"{e.id}.metadata.json").read_text())
-            sections += chart_sections(e, (raw_dir / f"{e.id}.csv").read_text(), meta)
+            csv_text = (raw_dir / f"{e.id}.csv").read_text()
+            sections += chart_sections(e, csv_text, meta) + chart_summaries(e, csv_text, meta)
     return sections
 
 

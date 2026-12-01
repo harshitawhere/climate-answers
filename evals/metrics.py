@@ -18,8 +18,14 @@ def recall_at_k(item: EvalItem, passages: list[Passage]) -> bool | None:
     return any(_norm(q.quote) in t for q in item.gold_quotes for t in texts)
 
 
+def _numbers(text: str) -> list[float]:
+    return [float(m.replace(",", "")) for m in re.findall(r"\d+(?:,\d{3})*(?:\.\d+)?", text)]
+
+
 def numbers_present(answer_text: str, key_numbers: list[str]) -> bool:
-    return all(re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", answer_text) for n in key_numbers)
+    """Every key number appears in the answer, compared by value (14.50 matches 14.5; 13.2 doesn't match 3.2)."""
+    found = _numbers(answer_text)
+    return all(any(abs(f - k) < 1e-9 for f in found) for n in key_numbers for k in _numbers(n))
 
 
 def _rate(hits: int, total: int) -> float | None:

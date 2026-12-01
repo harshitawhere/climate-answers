@@ -178,6 +178,7 @@ def extract_pdf(entry: SourceEntry, path: Path) -> list[Section]:
 
     sections: list[Section] = []
     heading = entry.title
+    report_year = latest_year(entry.title)  # cite the report's year, not the latest year a page mentions
     for number, headings, lines in pages:
         if any(h.lower() in STOP_HEADINGS for h in headings):
             break
@@ -185,5 +186,5 @@ def extract_pdf(entry: SourceEntry, path: Path) -> list[Section]:
         heading = headings[-1] if headings else heading
         text = "\n".join(l for l in lines if _shape(l) not in repeated)
         if text:
-            sections.append(Section(entry.id, entry.title, entry.url, page_heading, None, number, latest_year(text), text, "pdf"))
+            sections.append(Section(entry.id, entry.title, entry.url, page_heading, None, number, report_year or latest_year(text), text, "pdf"))
     return sections

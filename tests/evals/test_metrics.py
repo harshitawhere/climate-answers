@@ -52,3 +52,11 @@ def test_summarise():
     assert s["hallucination_rate"] == 0.4           # 2 of 5 covered answers have an unsupported sentence
     assert s["faithfulness"] == round(5 / 7, 3)     # 5 supported of 7 sentences in covered answers
     assert s["adversarial_pass"] == 0.5
+
+
+def test_numbers_present_compares_values_not_text():
+    assert numbers_present("The US emitted 14.50 tonnes per person.", ["14.5"]) is True
+    assert numbers_present("Emissions were 39 billion tonnes.", ["39.0"]) is True
+    assert numbers_present("Cut by 66.25–72.5 per cent.", ["66.25", "72.5"]) is True
+    assert numbers_present("About 1,500 GW.", ["1500"]) is True
+    assert numbers_present("Emissions were 13.2 billion tonnes.", ["3.2"]) is False

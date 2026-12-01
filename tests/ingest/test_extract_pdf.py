@@ -172,3 +172,9 @@ def test_subscript_two_restored_in_co2e():
 def test_spanning_header_fills_right_under_sub_header():
     t = [["Scenario", "Projected (GtCO2e)", None], [None, "2030", "2035"], ["Current policies", "57", "55"]]
     assert table_to_lines(t) == ["Scenario: Current policies | Projected (GtCO2e) (2030): 57 | Projected (GtCO2e) (2035): 55"]
+
+
+def test_pdf_year_is_report_year_from_title(tmp_path):
+    entry = SourceEntry(id="unep", kind="pdf", title="Emissions Gap Report 2026", url="u", licence="UNEP")
+    secs = extract_pdf(entry, make_pdf(tmp_path / "f.pdf"))
+    assert {s.year for s in secs} == {2026}
