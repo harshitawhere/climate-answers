@@ -47,3 +47,19 @@ def test_test_first_never_overwritten(tmp_path):
     assert json.loads((tmp_path / "test-latest.json").read_text()) == {"run": 2}
     write_results(tmp_path, "dev", {"run": 3})
     assert not (tmp_path / "dev-first.json").exists()
+
+
+def test_busy_model_waits_and_retries(tmp_path):
+    from app.llm import LLMBusy
+
+    class BusyOnce(FakeLLM):
+        def generate_json(self, model, system, user, schema):
+            self.calls += 1
+            if self.calls == 1:
+                raise LLMBusy("per-minute quota")
+            return self.out
+
+    waits = []
+    llm = CachedLLM(BusyOnce({"correct": True, "reason": "ok"}), tmp_path, sleep=waits.append)
+    assert judge_correct(llm, "m", ITEM, RESP)["correct"] is True
+    assert waits == [65]

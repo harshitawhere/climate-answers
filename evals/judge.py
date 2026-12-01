@@ -2,6 +2,7 @@
 
 import hashlib
 import json
+import time
 from pathlib import Path
 
 from app.models import AskResponse
@@ -13,8 +14,8 @@ CACHE = Path(__file__).resolve().parent / ".cache"
 class CachedLLM:
     """Wraps an LLM; generate_json results are cached by sha256(model|system|user)."""
 
-    def __init__(self, llm, cache_dir: Path = CACHE):
-        self.llm, self.dir = llm, Path(cache_dir)
+    def __init__(self, llm, cache_dir: Path = CACHE, sleep=time.sleep):
+        self.llm, self.dir, self.sleep = llm, Path(cache_dir), sleep
         self.dir.mkdir(parents=True, exist_ok=True)
 
     def embed(self, texts, task):
@@ -25,9 +26,22 @@ class CachedLLM:
         path = self.dir / f"{key}.json"
         if path.exists():
             return json.loads(path.read_text())
-        out = self.llm.generate_json(model, system, user, schema)
+        out = self._with_retry(model, system, user, schema)
         path.write_text(json.dumps(out))
         return out
+
+
+    def _with_retry(self, model, system, user, schema, retries: int = 3) -> dict:
+        from app.llm import LLMBusy
+
+        for attempt in range(retries + 1):
+            try:
+                return self.llm.generate_json(model, system, user, schema)
+            except LLMBusy:
+                if attempt == retries:
+                    raise
+                print("model quota reached; waiting 65s")
+                self.sleep(65)
 
 
 CORRECT_SYSTEM = """You grade answers to questions about climate and energy against a gold answer.

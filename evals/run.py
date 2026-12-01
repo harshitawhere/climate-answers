@@ -73,7 +73,7 @@ def run(split: str, retrieval_only: bool) -> dict:
     summary = summarise([r for r in results if r["covered"] is not None] if not retrieval_only else
                         [{**r, "covered": False} for r in results])
     if retrieval_only:
-        summary = {"n": len(results), "recall_at_6": summary["recall_at_6"]}
+        summary = {"n": len(results), "recall_at_k": summary["recall_at_k"]}
     return {
         "split": split,
         "run_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),

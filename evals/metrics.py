@@ -36,7 +36,7 @@ def summarise(results: list[dict]) -> dict:
     adversarial = by("adversarial")
     return {
         "n": len(results),
-        "recall_at_6": _rate(sum(bool(r["recall"]) for r in retrievable), len(retrievable)),
+        "recall_at_k": _rate(sum(bool(r["recall"]) for r in retrievable), len(retrievable)),
         "correctness": _rate(sum(bool(r["covered"] and r.get("correct")) for r in gradable), len(gradable)),
         "faithfulness": _rate(sentences - unsupported, sentences),
         "correct_refusal": _rate(sum(not r["covered"] for r in by("not_covered")), len(by("not_covered"))),

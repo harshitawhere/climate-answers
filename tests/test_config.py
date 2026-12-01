@@ -12,10 +12,10 @@ def test_load_settings_requires_key_and_db():
 
 def test_load_settings_defaults():
     s = load_settings({"GEMINI_API_KEY": "k", "DATABASE_URL": "postgres://x"})
-    assert s.top_k == 6
+    assert s.top_k == 8
     assert s.daily_question_cap == 100
     assert s.ip_hourly_cap == 10
-    assert s.weak_retrieval_min_sim == 0.55
+    assert s.weak_retrieval_min_sim == 0.68
 
 
 def test_load_settings_overrides():

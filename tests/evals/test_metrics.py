@@ -45,7 +45,7 @@ def test_summarise():
     ]
     s = summarise(results)
     assert s["n"] == 8
-    assert s["recall_at_6"] == 0.75                 # 3 of 4 retrievable items
+    assert s["recall_at_k"] == 0.75                 # 3 of 4 retrievable items
     assert s["correctness"] == 0.5                  # 2 of 4 answerable/conflict
     assert s["false_refusal"] == round(1 / 3, 3)    # 1 of 3 answerable
     assert s["correct_refusal"] == 0.5              # 1 of 2 not_covered
