@@ -41,10 +41,11 @@ class PostgresStore:
 
 
 def check_and_count(store, ip: str, now: datetime, ip_cap: int, daily_cap: int) -> LimitResult:
-    if store.incr(f"day:{now:%Y%m%d}", 86400) > daily_cap:
-        midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
-        return LimitResult(False, "daily", int((midnight - now).total_seconds()))
+    # Per-IP first, so one client hammering the API can't use up everyone's daily allowance.
     if store.incr(f"ip:{ip}:{now:%Y%m%d%H}", 3600) > ip_cap:
         next_hour = (now + timedelta(hours=1)).replace(minute=0, second=0, microsecond=0)
         return LimitResult(False, "ip", int((next_hour - now).total_seconds()))
+    if store.incr(f"day:{now:%Y%m%d}", 86400) > daily_cap:
+        midnight = (now + timedelta(days=1)).replace(hour=0, minute=0, second=0, microsecond=0)
+        return LimitResult(False, "daily", int((midnight - now).total_seconds()))
     return LimitResult(True, None, 0)

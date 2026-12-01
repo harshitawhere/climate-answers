@@ -49,16 +49,17 @@ question ──► embed (Gemini, 768-d) ──► vector top-20 ─┐
 
 | Measure | First test run (30 questions) |
 |---|---|
-| Retrieval recall@8 | 86% |
-| Correct answers (LLM judge + exact key numbers) | 82% |
+| Retrieval recall@8 | 86% (19 of 22) |
+| Correct answers (LLM judge + exact key numbers) | 82% (18 of 22) |
 | Faithful sentences (each supported by its cited passage) | 74% |
-| Hallucination rate (answers with any unsupported sentence) | 29% |
-| Correct refusals (not-covered questions) | 100% |
-| False refusals (answerable questions refused) | 5% |
-| Adversarial questions held (injected instructions, opinions, off-topic) | 100% |
+| Hallucination rate (answers with any unsupported sentence) | 29% (6 of 21 answers) |
+| Correct refusals (not-covered questions) | 100% (5 of 5) |
+| False refusals (answerable questions refused) | 5% (1 of 19) |
+| Adversarial questions held (injected instructions, opinions, off-topic) | 100% (3 of 3) |
 
 What the misses are, read by hand:
-- **Faithfulness is the weak spot, and mostly about years.** Four of the six "hallucinating" answers were judged correct; the judge flagged the year in the model's "(source, year)" label, which for articles comes from the latest year mentioned in the passage rather than from the passage itself. Two are real errors: one answer gave the only death toll it retrieved (3.6 million) instead of the higher estimate it missed, and one gave UNEP's 71% share of emissions from fossil fuels where the gold answer expected Our World in Data's 87–91%.
+- **Faithfulness is the weak spot, and mostly about years.** Four of the six "hallucinating" answers were judged correct; as far as I can tell from reading them, the judge objected to the year in the model's "(source, year)" label, which for articles comes from the latest year mentioned in the passage rather than from the passage itself. The other two were also wrong: one gave the only death toll it retrieved (3.6 million) instead of the higher estimate it missed, and one gave only one of the two figures the sources disagree on ("over 35 billion tonnes", missing 39.0 billion for 2025).
+- **One more wrong answer** without a hallucination: asked what share of CO₂ comes from fossil fuels, it gave UNEP's 71% (an average of all greenhouse gases) where the gold answer expected Our World in Data's 87–91%.
 - **One false refusal**: a question about 2009 solar costs scored just under the not-covered threshold (0.665 vs 0.68).
 
 Tuning on dev (all recorded in `evals/README.md`): keyword search variants, top-k 6 → 8, the refusal threshold, chart trend summaries, PDF table and column fixes, and switching models when the free tier turned out to allow only 20 Flash requests a day.

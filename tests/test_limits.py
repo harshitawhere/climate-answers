@@ -29,3 +29,10 @@ def test_new_hour_resets_ip():
         check_and_count(store, "1.2.3.4", T, ip_cap=10, daily_cap=100)
     later = T.replace(hour=11, minute=1)
     assert check_and_count(store, "1.2.3.4", later, ip_cap=10, daily_cap=100).allowed
+
+
+def test_ip_rejected_requests_do_not_spend_daily_cap():
+    store = MemoryStore()
+    for _ in range(50):
+        check_and_count(store, "1.2.3.4", T, ip_cap=10, daily_cap=20)
+    assert check_and_count(store, "fresh-ip", T, ip_cap=10, daily_cap=20).allowed

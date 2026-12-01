@@ -114,3 +114,12 @@ def test_sources_shows_credits():
 def test_not_covered_message_passes_through():
     r = client(answer=lambda q, **kw: AskResponse(False, [], [], NOT_COVERED)).post("/api/ask", json={"question": "Carbon credit price?"})
     assert r.json() == {"covered": False, "sentences": [], "citations": [], "message": NOT_COVERED}
+
+
+def test_busy_paths_are_logged_without_secrets(caplog):
+    def down(url):
+        raise psycopg.OperationalError("connection to host failed for user neondb_owner")
+    with caplog.at_level("WARNING", logger="climate-answers"):
+        client(connect=down).post("/api/ask", json={"question": "CO2?"})
+    assert "busy: OperationalError" in caplog.text
+    assert "SECRETPW" not in caplog.text and SECRET_KEY not in caplog.text

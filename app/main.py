@@ -96,7 +96,8 @@ def create_app(get_settings=load_settings, connect=db.connect, answer=answer_que
                 return JSONResponse({"detail": msg}, status_code=429, headers={"Retry-After": str(verdict.retry_after_s)})
             result = answer(question, conn=conn, llm=make_llm(settings), settings=settings)
             return asdict(result)
-        except (LLMBusy, psycopg.OperationalError):
+        except (LLMBusy, psycopg.OperationalError) as e:
+            log.warning("busy: %s %s", type(e).__name__, getattr(e, "sqlstate", "") or "")  # class only: no URL or key
             raise HTTPException(503, BUSY)
         except HTTPException:
             raise

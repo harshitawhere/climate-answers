@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.venv/
+.cache/
+evals/.cache/
+corpus/
+.superpowers/
+.claude/
+tests/
+docs/

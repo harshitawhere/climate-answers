@@ -27,14 +27,16 @@ Metrics: recall@k (a gold passage is among the k retrieved), correctness (LLM ju
 | Weak-retrieval threshold: best cosine similarity for answerable dev questions ≥ 0.720; not-covered ≤ 0.647 | **WEAK_RETRIEVAL_MIN_SIM=0.68** (midway) |
 | First full dev run (TOP_K=8, 0.68) | correctness 0.786, faithfulness 0.96, hallucination 0.067, correct refusal 1.0, false refusal 0.0, adversarial 1.0 |
 | Fixes from reading the misses: (1) key numbers compared by value (14.50 = 14.5); (2) PDF passages carry the report's year (2026), not the latest year mentioned on the page, which had the model citing "2018"; (3) one trend summary per country per chart (first year, every fifth year, latest), because the full series spans ~3 chunks and "since 1990" answers missed the latest year | see next row |
-
-Chunk size was not changed: re-embedding the corpus costs ~15 minutes of free-tier quota per try, and recall was already 13/14 at k=8.
 | Re-load (672 chunks with trend summaries) and full dev run with Flash | stopped after 10 questions: **free-tier Flash allows only 20 requests a day** |
 | **Models changed:** answers `gemini-3.5-flash-lite`, judge `gemini-3.1-flash-lite` (each model has its own free quota) | recall@8 0.929, **correctness 0.929**, faithfulness 0.90, hallucination 0.143 (2 of 14 covered answers), correct refusal 1.0, false refusal 0.0, adversarial 1.0 |
+| Trying the app by hand: "How much warmer is the world than in pre-industrial times?" was refused because chart lines never said what the anomaly is measured against; chart citations showed "data to 2026" (the source credit's year). Fix: each chart summary states the chart's title and subtitle ("…relative to the pre-industrial period… differs from the 1861-1890 average"), and chart chunks take their year from the data. Full dev re-run | unchanged: recall@8 0.929, correctness 0.929, faithfulness 0.905, hallucination 0.143, refusals 1.0 / 0.0, adversarial 1.0 |
+
+Chunk size was not changed: re-embedding the corpus costs ~15 minutes of free-tier quota per try, and recall was already 13/14 at k=8.
 
 Remaining dev misses, read by hand and left alone to avoid overfitting 20 questions:
 - d10: gold table row ranks 15th, so the answer works from neighbouring pages and adds a peak-year claim its passages don't state (a genuine unsupported sentence).
 - d06: the cited passage says "around eight-fold since 1950" word for word; the judge flagged the sentence, most likely over the "(Our World in Data, 2026)" year label. Counted as a hallucination anyway — the judge's call stands.
 
 Settings carried to the test run: TOP_K=8, WEAK_RETRIEVAL_MIN_SIM=0.68, chunks ~400 tokens / 50 overlap, answer model gemini-3.5-flash-lite, judge gemini-3.1-flash-lite.
-| Trying the app by hand: "How much warmer is the world than in pre-industrial times?" was refused because chart lines never said what the anomaly is measured against; chart citations showed "data to 2026" (the source credit's year). Fix: each chart summary states the chart's title and subtitle ("…relative to the pre-industrial period… differs from the 1861-1890 average"), and chart chunks take their year from the data. Full dev re-run | unchanged: recall@8 0.929, correctness 0.929, faithfulness 0.905, hallucination 0.143, refusals 1.0 / 0.0, adversarial 1.0 |
+
+Note: in eval runs the answer model's output is cached by prompt, so the one retry after an invalid output returns the same output — evals measure a single attempt, where the live site gets two. Recall counts a hit only when a whole gold quote sits inside one retrieved chunk, so a quote that straddles a chunk boundary counts as a miss. Both make the published numbers slightly conservative.
