@@ -21,3 +21,26 @@ def apply_schema(conn: psycopg.Connection) -> None:
     with conn.cursor() as cur:
         cur.execute(SCHEMA.read_text())
     conn.commit()
+
+
+_COLUMNS = "id, source_id, kind, title, url, heading, page, year, text"
+
+
+def vector_search(conn, query_vec: list[float], n: int):
+    from pgvector import Vector
+
+    from app.models import Passage
+
+    with conn.cursor() as cur:
+        cur.execute(f"select {_COLUMNS}, 1 - (embedding <=> %s) as sim from chunks order by embedding <=> %s limit %s",
+                    (Vector(query_vec), Vector(query_vec), n))
+        return [Passage(*row) for row in cur.fetchall()]
+
+
+def text_search(conn, question: str, n: int):
+    from app.models import Passage
+
+    with conn.cursor() as cur:
+        cur.execute(f"select {_COLUMNS} from chunks, websearch_to_tsquery('english', %s) q"
+                    " where tsv @@ q order by ts_rank_cd(tsv, q) desc limit %s", (question, n))
+        return [Passage(*row) for row in cur.fetchall()]
