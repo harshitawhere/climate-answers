@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Sources and credits · Climate Answers{% endblock %}
+{% block content %}
+<h1>Sources and credits</h1>
+<p class="lede">Every answer comes only from these documents, downloaded once on the date shown. This site is a demo; it is not affiliated with Our World in Data, UNEP or the United Nations, and it is not official advice.</p>
+<table class="sources">
+  <thead><tr><th>Document</th><th>Type</th><th>Licence and credit</th><th>Fetched</th></tr></thead>
+  <tbody>
+  {% for s in sources %}
+    <tr><td><a href="{{ s.url }}" rel="noopener">{{ s.title }}</a></td><td>{{ {"article": "article", "chart": "chart data", "pdf": "report (PDF)"}[s.kind] }}</td>
+      <td>{{ s.credit }}</td><td>{{ s.fetched_at or "" }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<p class="muted">Our World in Data content is licensed under CC BY 4.0. UNEP, <em>Emissions Gap Report 2026: The point of return</em>, reproduced for non-profit educational use with acknowledgement of the source.</p>
+{% endblock %}

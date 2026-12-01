@@ -54,7 +54,7 @@ def chunk_sections(sections: list[Section], target_tokens: int = 400, overlap_to
         counters[section.source_id] += 1
         chunks.append(Chunk(f"{section.source_id}:{n:04d}", section.source_id, section.kind, section.title, section.url,
                             section.heading, section.anchor, section.page,
-                            section.year if section.kind == "pdf" else latest_year(text), text))
+                            _chunk_year(section, text), text))
 
     for section in sections:
         current: list[str] = []
@@ -70,3 +70,11 @@ def chunk_sections(sections: list[Section], target_tokens: int = 400, overlap_to
         if current:
             emit(section, "\n".join(p for p in (carried, *current) if p))
     return chunks
+
+
+def _chunk_year(section: Section, text: str) -> int | None:
+    if section.kind == "pdf":
+        return section.year  # the report's year, not the latest year a page mentions
+    if section.kind == "chart":
+        return latest_year(re.sub(r" · source: [^\n]*", "", text))  # data years only, not the source's "(2026)"
+    return latest_year(text)

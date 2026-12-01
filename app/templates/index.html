@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Ask about climate change and energy</h1>
+<p class="lede">Answers come only from <a href="/sources">a fixed set of documents</a>: Our World in Data and the UNEP Emissions Gap Report 2026. Every sentence cites its source. If the documents don't cover your question, it says so.</p>
+<form id="ask">
+  <label for="q" class="visually-hidden">Your question</label>
+  <textarea id="q" name="question" rows="2" maxlength="300" placeholder="e.g. How much have India's CO₂ emissions grown since 2000?" required></textarea>
+  <div class="row"><span id="count">0 / 300</span><button type="submit" id="go">Ask</button></div>
+</form>
+<p class="examples-label">Try one:</p>
+<ul class="examples">
+  {% for q in examples %}<li><button type="button" class="example">{{ q }}</button></li>
+  {% endfor %}
+</ul>
+<section id="answer" aria-live="polite"></section>
+{% endblock %}
+{% block scripts %}<script src="/static/app.js" defer></script>{% endblock %}

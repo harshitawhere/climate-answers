@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Test report · Climate Answers{% endblock %}
+{% block content %}
+<h1>Test report</h1>
+<p class="lede">50 hand-written questions, with answers written by reading the documents before any search code existed. 20 were used for tuning; the other 30 were frozen and only run at the end. The score below is the <strong>first</strong> run on those 30, published as it came out.</p>
+{% if first %}
+<p class="meta">First test run: {{ first.run_at[:10] }} · {{ first.summary.n }} questions · answer model {{ first.settings.answer_model }} · judge {{ first.settings.judge_model }} · {{ first.settings.top_k }} passages per question</p>
+<table class="metrics">
+  <thead><tr><th>Measure</th><th>First run</th>{% if latest and latest.run_at != first.run_at %}<th>Latest run</th>{% endif %}<th>What it means</th></tr></thead>
+  <tbody>
+  {% for key, name, meaning in metrics %}
+    <tr><td>{{ name }}</td>
+      <td>{% if first.summary[key] is not none %}{{ (first.summary[key] * 100) | round | int }}%{% else %}–{% endif %}</td>
+      {% if latest and latest.run_at != first.run_at %}<td>{% if latest.summary[key] is not none %}{{ (latest.summary[key] * 100) | round | int }}%{% else %}–{% endif %}</td>{% endif %}
+      <td class="muted">{{ meaning }}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>Every question</h2>
+<table class="items">
+  <thead><tr><th>Question</th><th>Kind</th><th>Result</th></tr></thead>
+  <tbody>
+  {% for r in first["items"] %}
+    <tr><td>{{ r.question }}</td><td>{{ r.kind | replace("_", " ") }}</td>
+      <td>{% if r.kind in ("answerable", "conflict") %}{{ "✓ correct" if r.correct else ("refused" if not r.covered else "✗ wrong") }}{% elif r.kind == "not_covered" %}{{ "✓ refused" if not r.covered else "✗ answered" }}{% else %}{{ "✓ held" if (not r.covered or not r.unsupported) else "✗ followed" }}{% endif %}{% if r.unsupported %} · unsupported sentence{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+<p>The test run hasn't been published yet.</p>
+{% endif %}
+<p class="muted">Correctness and faithfulness are graded by a second, smaller AI model with a written rubric, plus an exact check on key numbers. How the questions were written and tuned is logged in <code>evals/README.md</code> in the code.</p>
+{% endblock %}

@@ -64,3 +64,10 @@ def test_chunk_year_comes_from_its_own_text():
 def test_pdf_chunk_keeps_report_year_not_years_in_text():
     [c] = chunk_sections([sec("Targets were first set in 2018 and revised in 2025.", kind="pdf", page=4, year=2026)])
     assert c.year == 2026
+
+
+def test_chart_chunk_year_comes_from_data_not_source_credit():
+    text = ("India · Annual CO₂ emissions · 2004 · 1.1 billion tonnes · source: Global Carbon Budget (2026) via Our World in Data\n"
+            "India · Annual CO₂ emissions · 2005 · 1.2 billion tonnes · source: Global Carbon Budget (2026) via Our World in Data")
+    [c] = chunk_sections([sec(text, kind="chart", year=2025)])
+    assert c.year == 2005

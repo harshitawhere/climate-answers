@@ -65,3 +65,20 @@ def test_chart_summary_has_start_milestones_and_latest():
                           "source: Global Carbon Budget (2026) via Our World in Data")
     assert india.kind == "chart" and india.year == 2023 and india.url.endswith("?country=IND")
     assert world.text.startswith("World · Annual CO₂ emissions · trend 2023–2023")
+
+
+def test_chart_summary_says_what_the_measure_is():
+    from ingest.owid_charts import chart_summaries
+
+    meta = {**META, "chart": {**META["chart"], "subtitle": "Difference from the 1861-1890 average, in degrees Celsius."}}
+    india = chart_summaries(ENTRY, CSV, meta)[0]
+    assert " · about this measure: Difference from the 1861-1890 average, in degrees Celsius. · source: " in india.text
+
+
+def test_chart_summary_includes_chart_title_when_it_differs():
+    from ingest.owid_charts import chart_summaries
+
+    meta = {**META, "chart": {**META["chart"], "title": "Temperature change relative to the pre-industrial period",
+                              "subtitle": "Difference from the 1861-1890 average."}}
+    india = chart_summaries(ENTRY, CSV, meta)[0]
+    assert " · about this measure: Temperature change relative to the pre-industrial period. Difference from the 1861-1890 average. · " in india.text

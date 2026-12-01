@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Climate Answers{% endblock %}</title>
+  <meta name="description" content="Ask about climate change and energy. Answers come only from Our World in Data and the UNEP Emissions Gap Report, with a citation on every sentence.">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="/">Climate Answers</a>
+    <nav><a href="/">Ask</a><a href="/evals">Test report</a><a href="/sources">Sources</a></nav>
+  </header>
+  <main>{% block content %}{% endblock %}</main>
+  <footer>Answers come only from these documents · not official advice · <a href="/sources">Credits</a></footer>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -66,6 +66,10 @@ def chart_summaries(entry: SourceEntry, csv_text: str, metadata: dict) -> list[S
         entity = lines[0].split(" · ")[0]
         source = lines[0].split(" · source: ")[1]
         points = " · ".join(f"{y}: {v}" + (" (latest)" if y == last else "") for y, v in keep)
-        text = f"{entity} · {entry.title} · trend {first}–{last} · {points} · source: {source}"
+        chart = metadata.get("chart", {})
+        parts = [t.strip().rstrip(".") + "." for t in (chart.get("title") if chart.get("title") != entry.title else None,
+                                                       chart.get("subtitle")) if t]
+        about = f" · about this measure: {' '.join(parts)}" if parts else ""
+        text = f"{entity} · {entry.title} · trend {first}–{last} · {points}{about} · source: {source}"
         sections.append(Section(entry.id, entry.title, full.url, f"{full.heading} · summary", None, None, last, text, "chart"))
     return sections
