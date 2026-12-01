@@ -2,7 +2,7 @@
 
 Ask a question about climate change and energy. The answer comes **only** from a fixed set of public documents, every sentence cites the passage it came from, and when the documents don't cover the question it says so instead of guessing.
 
-**Try it:** _link coming after deploy_ · **Test report:** `/evals` · **Sources and credits:** `/sources`
+**Try it:** https://climate-answers.vercel.app · **Test report:** [/evals](https://climate-answers.vercel.app/evals) · **Sources and credits:** [/sources](https://climate-answers.vercel.app/sources)
 
 ```
 Q: How have the EU's CO₂ emissions changed since 1990?
