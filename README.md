@@ -94,7 +94,7 @@ pytest                          # unit tests; DB tests run when TEST_DATABASE_UR
 python -m evals.run --split dev # answers + judges, cached in evals/.cache/
 ```
 
-`requirements.txt` is the web app only (what Vercel installs, ~72 MB); `requirements-ingest.txt` adds the PDF/HTML tooling.
+`requirements.txt` is the web app only (what Vercel installs, ~72 MB; Vercel finds the FastAPI `app` in `app/main.py` and serves `app/static` from its CDN); `requirements-ingest.txt` adds the PDF/HTML tooling.
 
 ## Credits
 

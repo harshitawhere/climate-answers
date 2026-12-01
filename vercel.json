@@ -1,9 +1,9 @@
 {
+  "$schema": "https://openapi.vercel.sh/vercel.json",
   "functions": {
-    "api/index.py": {
-      "includeFiles": "{app/**,evals/results/**,ingest/manifest.yaml}",
+    "app/main.py": {
+      "includeFiles": "{evals/results/**,ingest/manifest.yaml}",
       "maxDuration": 30
     }
-  },
-  "rewrites": [{ "source": "/(.*)", "destination": "/api/index" }]
+  }
 }
