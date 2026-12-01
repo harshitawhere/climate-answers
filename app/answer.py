@@ -117,6 +117,6 @@ def _renumber(sentences: list[AnswerSentence], passages: list[Passage]) -> AskRe
     citations = []
     for n, new_id in order.items():
         p = passages[n - 1]
-        citations.append(Citation(new_id, p.title, _link(p), p.heading, p.page, p.year, _quote(p.text), CREDITS[p.kind]))
+        citations.append(Citation(new_id, p.title, _link(p), p.heading, p.page, p.year, _quote(p.text), CREDITS[p.kind], p.id))
     renumbered = [AnswerSentence(s.text, [order[n] for n in s.citation_ids]) for s in sentences]
     return AskResponse(True, renumbered, citations, None)

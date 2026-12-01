@@ -28,6 +28,7 @@ class Citation:
     year: int | None
     quote: str
     credit: str
+    passage_id: str | None = None
 
 
 @dataclass(frozen=True)
