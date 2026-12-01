@@ -1,6 +1,6 @@
 {
   "split": "dev",
-  "run_at": "2026-12-01T04:58:55+00:00",
+  "run_at": "2026-12-01T05:23:11+00:00",
   "retrieval_only": false,
   "settings": {
     "answer_model": "gemini-3.5-flash-lite",
@@ -13,7 +13,7 @@
     "n": 20,
     "recall_at_k": 0.929,
     "correctness": 0.929,
-    "faithfulness": 0.9,
+    "faithfulness": 0.905,
     "correct_refusal": 1.0,
     "false_refusal": 0.0,
     "hallucination_rate": 0.143,
@@ -37,7 +37,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, India's CO₂ emissions per capita were 2.19 tonnes per person (Global Carbon Budget, 2026).",
+      "answer": "In 2025, India's CO2 emissions per capita were 2.19 tonnes per person (Global Carbon Budget, 2026).",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -51,46 +51,52 @@
           "passage_id": "chart-co2-per-capita:0007"
         }
       ],
-      "judge_reason": "The answer matches the gold answer exactly and provides a credible source."
+      "judge_reason": "The answer matches the gold answer's figure of 2.19 tonnes per person."
     },
     {
       "id": "d02",
       "kind": "answerable",
       "question": "What share of the world's electricity came from renewables in 2025?",
-      "best_similarity": 0.766,
+      "best_similarity": 0.763,
       "retrieved": [
         "chart-renewables-electricity:0049",
         "chart-renewables-electricity:0002",
         "owid-renewable-energy:0003",
+        "chart-renewables-electricity:0061",
         "owid-electricity-mix:0002",
         "chart-renewables-electricity:0001",
-        "chart-renewables-electricity:0061",
         "chart-renewables-electricity:0000",
         "chart-renewables-electricity:0062"
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, the share of the world's electricity coming from renewables was 33.8% (Ember, 2026 and Our World in Data, 2026).",
-      "n_sentences": 1,
+      "answer": "Globally, about one-third of electricity comes from renewables (Our World in Data, 2026). In 2025, the share of electricity from renewables worldwide was 33.8% (Ember, 2026).",
+      "n_sentences": 2,
       "correct": true,
-      "unsupported": [],
+      "unsupported": [
+        0
+      ],
       "citations": [
         {
           "id": 1,
-          "passage_id": "chart-renewables-electricity:0049"
+          "passage_id": "owid-renewable-energy:0003"
         },
         {
           "id": 2,
+          "passage_id": "chart-renewables-electricity:0049"
+        },
+        {
+          "id": 3,
           "passage_id": "chart-renewables-electricity:0002"
         }
       ],
-      "judge_reason": "The answer matches the gold answer exactly and provides appropriate context."
+      "judge_reason": "The answer correctly identifies the 33.8% figure for 2025 as specified in the gold answer."
     },
     {
       "id": "d03",
       "kind": "answerable",
       "question": "How have the EU's CO₂ emissions changed since 1990?",
-      "best_similarity": 0.7633,
+      "best_similarity": 0.7668,
       "retrieved": [
         "chart-annual-co2:0050",
         "chart-co2-per-capita:0069",
@@ -103,7 +109,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Annual CO2 emissions in the European Union were 3.9 billion tonnes in 1990 and decreased to 2.4 billion tonnes by 2025 (Global Carbon Budget, 2026). CO2 emissions per capita in the EU also declined from 9.21 tonnes per person in 1990 to 5.36 tonnes per person by 2025 (Global Carbon Budget, 2026).",
+      "answer": "Annual CO2 emissions in the European Union were 3.9 billion tonnes in 1990 and decreased to 2.4 billion tonnes by 2025 (Global Carbon Budget, 2026; Our World in Data, 2026). CO2 emissions per capita in the European Union were 9.21 tonnes per person in 1990 and decreased to 5.36 tonnes per person by 2025 (Global Carbon Budget, 2026; Our World in Data, 2024; Our World in Data, 2026).",
       "n_sentences": 2,
       "correct": true,
       "unsupported": [],
@@ -114,10 +120,18 @@
         },
         {
           "id": 2,
+          "passage_id": "chart-annual-co2:0012"
+        },
+        {
+          "id": 3,
           "passage_id": "chart-co2-per-capita:0069"
+        },
+        {
+          "id": 4,
+          "passage_id": "chart-co2-per-capita:0017"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 1990 and 2025 CO2 emission figures provided in the gold answer and includes additional relevant information."
+      "judge_reason": "The answer correctly identifies the 1990 and 2025 CO2 emission figures as specified in the gold answer and provides additional relevant context."
     },
     {
       "id": "d04",
@@ -126,8 +140,8 @@
       "best_similarity": 0.7626,
       "retrieved": [
         "chart-renewables-electricity:0028",
-        "chart-renewables-electricity:0027",
         "chart-renewables-electricity:0057",
+        "chart-renewables-electricity:0027",
         "chart-renewables-electricity:0026",
         "owid-renewable-energy:0003",
         "chart-fossil-share-energy:0043",
@@ -136,8 +150,8 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, the share of electricity from renewables in Brazil was 86.6% (Ember, 2026). In 2024, renewable sources accounted for 87.3% of Brazil's electricity mix (Ember, 2026).",
-      "n_sentences": 2,
+      "answer": "In Brazil, the share of electricity from renewables was 86.6% in 2025 (Ember, 2026).",
+      "n_sentences": 1,
       "correct": true,
       "unsupported": [],
       "citations": [
@@ -150,7 +164,7 @@
           "passage_id": "chart-renewables-electricity:0057"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 86.6% figure for 2025 as requested by the gold answer and provides additional context."
+      "judge_reason": "The answer matches the gold answer's figure and year exactly."
     },
     {
       "id": "d05",
@@ -198,19 +212,17 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "Global fossil fuel consumption has increased significantly over the past half-century, rising around eight-fold since 1950 (Our World in Data, 2026).",
+      "answer": "Global fossil fuel consumption has increased significantly by around eight-fold since 1950 (Our World in Data, 2024).",
       "n_sentences": 1,
       "correct": true,
-      "unsupported": [
-        0
-      ],
+      "unsupported": [],
       "citations": [
         {
           "id": 1,
           "passage_id": "owid-fossil-fuels:0001"
         }
       ],
-      "judge_reason": "The answer correctly identifies the eight-fold increase since 1950 as specified in the gold answer."
+      "judge_reason": "The answer correctly identifies the eight-fold increase since 1950 as specified in the gold answer. While it omits the secondary figure regarding the doubling since 1980, it does not contradict the gold answer and provides the primary requested figure."
     },
     {
       "id": "d07",
@@ -291,7 +303,7 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "In 2025, the United States emitted 14.50 tonnes of CO₂ per person (Global Carbon Budget, 2026).",
+      "answer": "In 2025, the United States emitted 14.50 tonnes of CO2 per person (Global Carbon Budget, 2026; Our World in Data, 2024).",
       "n_sentences": 1,
       "correct": true,
       "unsupported": [],
@@ -305,7 +317,7 @@
           "passage_id": "chart-co2-per-capita:0068"
         }
       ],
-      "judge_reason": "The answer matches the gold answer exactly and provides a credible source."
+      "judge_reason": "The answer provides the exact figure requested and matches the gold answer."
     },
     {
       "id": "d20",
@@ -324,8 +336,8 @@
       ],
       "recall": true,
       "covered": true,
-      "answer": "The share of electricity coming from fossil fuels has declined from 68% in 2012 to 57% in 2025 (Our World in Data, 2025).",
-      "n_sentences": 1,
+      "answer": "The majority of global electricity is still generated from fossil fuels (Our World in Data, 2025). The share of electricity coming from fossil fuels has declined from 68% in 2012 to 57% in 2025 (Our World in Data, 2025).",
+      "n_sentences": 2,
       "correct": true,
       "unsupported": [],
       "citations": [
@@ -334,7 +346,7 @@
           "passage_id": "owid-electricity-mix:0002"
         }
       ],
-      "judge_reason": "The answer correctly identifies the 57% figure for 2025, which aligns with the gold answer's provided data."
+      "judge_reason": "The answer correctly identifies the 57% figure for 2025 as mentioned in the gold answer and provides additional context that does not contradict the gold answer."
     },
     {
       "id": "d21",
