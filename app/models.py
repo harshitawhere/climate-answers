@@ -29,6 +29,7 @@ class Citation:
     quote: str
     credit: str
     passage_id: str | None = None
+    kind: str | None = None
 
 
 @dataclass(frozen=True)

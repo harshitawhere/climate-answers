@@ -102,8 +102,21 @@ def test_chart_citation_links_to_chart():
     assert r.citations[0].url == CHART.url and r.citations[0].year == 2025
 
 
-def test_prompt_numbers_passages_with_source_and_year():
-    system, user = build_prompt("q", [ARTICLE, PDF])
-    assert "[1] CO₂ emissions · Key facts · 2024" in user and "[2] Emissions Gap Report 2026 · page 57" in user
-    for rule in ("only", "every sentence", "year", "covered"):
+def test_prompt_labels_name_the_source_without_guessed_years():
+    system, user = build_prompt("q", [ARTICLE, PDF, CHART])
+    assert "[1] Our World in Data · CO₂ emissions · Key facts\n" in user
+    assert "[2] UNEP Emissions Gap Report 2026 · page 57\n" in user
+    assert "[3] Our World in Data chart data · Annual CO₂ emissions · India\n" in user
+    assert "2024" not in user.split("\n")[2]  # no year label on the article passage
+
+
+def test_system_prompt_ties_years_to_the_passage_text():
+    system, _ = build_prompt("q", [ARTICLE])
+    for rule in ("only", "every sentence", "covered", "year each number refers to", "Never add a publication year"):
         assert rule in system
+    assert "(Our World in Data, 2024)" not in system
+
+
+def test_citation_carries_kind():
+    r = run("India?", FakeLLM({"covered": True, "sentences": [{"text": "3.2 billion tonnes in 2025.", "passages": [3]}]}))
+    assert r.citations[0].kind == "chart"

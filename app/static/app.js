@@ -22,7 +22,9 @@ document.querySelectorAll(".example").forEach((b) =>
 );
 
 function citationPanel(c) {
-  const where = [c.section, c.page ? `page ${c.page}` : null, c.year ? `data to ${c.year}` : null].filter(Boolean).join(" · ");
+  // Only chart data has a reliable data year; the UNEP report shows its publication year; articles show none.
+  const year = !c.year ? null : c.kind === "chart" ? `data to ${c.year}` : c.kind === "pdf" ? `published ${c.year}` : null;
+  const where = [c.section, c.page ? `page ${c.page}` : null, year].filter(Boolean).join(" · ");
   return el("div", { class: "cite-panel", id: `cite-${c.id}`, hidden: "" },
     el("p", { class: "cite-title" }, `[${c.id}] ${c.title}`, where ? el("span", { class: "muted" }, ` · ${where}`) : ""),
     el("blockquote", {}, c.quote),
